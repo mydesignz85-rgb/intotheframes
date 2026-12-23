@@ -1,0 +1,6 @@
+{
+  "name": "Into the Frames — Dynamic Filmmaking Studio",
+  "description": "Dynamic filmmaking study studio featuring curated YouTube director interviews, free Tamil and English cinema books, regional masterclasses, interactive 16-angle framing simulator, Save the Cat 15 story beats explorer, shot list editor, and lead capture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

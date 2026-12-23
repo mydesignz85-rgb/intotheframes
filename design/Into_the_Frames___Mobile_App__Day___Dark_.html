@@ -1,0 +1,1014 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Into the Frames — Mobile Studio (Day &amp; Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script data-stitch-original-src="e84fec1d9b437023===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D44D5C',
+        'on-accent': '#111111',
+        'accent-container': '#FFE4E6',
+        'on-accent-container': '#7A1D28',
+        'success': '#1A7F5A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F4E5',
+        'on-success-container': '#0B4630',
+        'warning': '#B25E09',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEAD2',
+        'on-warning-container': '#5A2E00',
+        'light-primary': '#005154',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F6B6E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#486364',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CAE8E9',
+        'light-on-secondary-container': '#193536',
+        'light-tertiary': '#6F3B18',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBC9',
+        'light-on-tertiary-container': '#512302',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF9',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF9',
+        'light-surface-dim': '#D8DBDA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F4',
+        'light-surface-container': '#ECEEEE',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E0E3E3',
+        'light-on-surface': '#181C1C',
+        'light-surface-variant': '#DAE5E4',
+        'light-on-surface-variant': '#3F4949',
+        'light-outline': '#6F7979',
+        'light-outline-variant': '#BEC9C8',
+        'light-inverse-surface': '#2D3131',
+        'light-inverse-on-surface': '#EEF1F1',
+        'light-inverse-primary': '#87D3D6',
+        'dark-primary': '#87D3D6',
+        'dark-on-primary': '#003738',
+        'dark-primary-container': '#0F6B6E',
+        'dark-on-primary-container': '#9CE9EC',
+        'dark-secondary': '#AFCCCD',
+        'dark-on-secondary': '#193536',
+        'dark-secondary-container': '#304B4C',
+        'dark-on-secondary-container': '#CAE8E9',
+        'dark-tertiary': '#FFB68C',
+        'dark-on-tertiary': '#512302',
+        'dark-tertiary-container': '#8C522D',
+        'dark-on-tertiary-container': '#FFD3BB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101414',
+        'dark-on-background': '#E0E3E3',
+        'dark-surface': '#101414',
+        'dark-surface-dim': '#101414',
+        'dark-surface-bright': '#363A3A',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#181C1C',
+        'dark-surface-container': '#1C2020',
+        'dark-surface-container-high': '#272B2B',
+        'dark-surface-container-highest': '#323535',
+        'dark-on-surface': '#E0E3E3',
+        'dark-surface-variant': '#3F4949',
+        'dark-on-surface-variant': '#BEC9C8',
+        'dark-outline': '#889393',
+        'dark-outline-variant': '#3F4949',
+        'dark-inverse-surface': '#E0E3E3',
+        'dark-inverse-on-surface': '#2D3131',
+        'dark-inverse-primary': '#0A696C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Serif"', 'sans-serif'],
+        'headline': ['"Instrument Serif"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .cinema-grid-bg {
+      background-image: linear-gradient(to right, rgba(0, 81, 84, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(0, 81, 84, 0.08) 1px, transparent 1px);
+      background-size: 33.33% 33.33%;
+    }
+    html.dark .cinema-grid-bg {
+      background-image: linear-gradient(to right, rgba(135, 211, 214, 0.1) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(135, 211, 214, 0.1) 1px, transparent 1px);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-screen antialiased transition-colors duration-state-change">
+
+  <!-- Sticky Mobile Header + Theme Quick Toggle -->
+  <header class="sticky top-0 z-40 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+    <div class="px-4 py-3 flex items-center justify-between gap-2">
+      <a href="#m-overview" class="flex items-center gap-2.5 min-w-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBb8xPqSSm2Ja_37zDpIQIPHNSEKb8hOnrXTtqceHd3FzgKowGTStIzJxRdLmvRXD-P-ydLyTRYGYEZWH4EokU8KNUzsgxQxuDYs1W19YVbWFreX6Om3IFbnlDEPZM5twqRzB5WSFtmT-3puWibHDkuJ-zjHuGphYWixtLTa2MobWDtFBsRt5gZIrneLaTAgU7a84oHVX3ZyrJnCBuo2FK6TyVbLHMZiLX2qhxSbCdirZCDvR-ibwxYQUfP" alt="Into the Frames Camera Logo" class="w-9 h-9 rounded-md object-cover border border-light-outline-variant/60 bg-light-surface-container-lowest shrink-0" data-stitch-original-src="bca5a49ee6e926a4===../../images/camera_logo_black.jpg">
+        <div class="min-w-0">
+          <div data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight truncate">Into the Frames</div>
+          <div data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Mobile Film Studio</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="header-theme-btn" onclick="toggleTheme()" aria-label="Toggle Day or Dark theme" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/70 dark:border-dark-outline-variant/70 text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+          <span id="header-theme-icon" class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">dark_mode</span>
+          <span id="header-theme-label" data-design-text-token="label-sm" class="font-body text-label-sm">Day</span>
+        </button>
+        <a href="tel:+918056469933" aria-label="Call Studio Hotline" class="w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Horizontal Single-Page Section Jump Strip -->
+    <nav class="px-4 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Mobile sections">
+      <a href="#m-overview" data-mnav="m-overview" class="m-nav-pill px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm shrink-0">Overview</a>
+      <a href="#m-theme" data-mnav="m-theme" class="m-nav-pill px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm shrink-0">Theme</a>
+      <a href="#m-videos" data-mnav="m-videos" class="m-nav-pill px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm shrink-0">Videos (12)</a>
+      <a href="#m-library" data-mnav="m-library" class="m-nav-pill px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm shrink-0">Books &amp; PDFs</a>
+      <a href="#m-guides" data-mnav="m-guides" class="m-nav-pill px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm shrink-0">Guides</a>
+      <a href="#m-regional" data-mnav="m-regional" class="m-nav-pill px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm shrink-0">Regional</a>
+      <a href="#m-craft" data-mnav="m-craft" class="m-nav-pill px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm shrink-0">Craft Lab</a>
+      <a href="#m-shots" data-mnav="m-shots" class="m-nav-pill px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm shrink-0">Shot List</a>
+      <a href="#m-tips" data-mnav="m-tips" class="m-nav-pill px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm shrink-0">Tips Hub</a>
+      <a href="#m-join" data-mnav="m-join" class="m-nav-pill px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm shrink-0">Join</a>
+    </nav>
+  </header>
+
+  <main class="px-4 py-5 flex flex-col gap-8 max-w-md mx-auto">
+
+    <!-- =========================================================
+         SECTION 1: OVERVIEW
+         ========================================================= -->
+    <section id="m-overview" class="scroll-mt-28 flex flex-col gap-4">
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-xl p-5 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm">Single-Page Mobile Studio</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">100% Free &amp; Public</span>
+        </div>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface">Study cinema craft anywhere, day or night.</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Verified YouTube director interviews, free Internet Archive &amp; IMSDb scripts, Tamil &amp; Malayalam masterclasses, and interactive shot tools in one mobile page.</p>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="#m-videos" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_circle</span>
+            <span>Watch Videos</span>
+          </a>
+          <a href="#m-theme" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+            <span>Theme Settings</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Compact KPI Row -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-3 border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+          <div class="font-mono text-title-lg text-light-primary dark:text-dark-primary tabular-nums">12</div>
+          <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Free Videos</div>
+        </div>
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-3 border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+          <div class="font-mono text-title-lg text-light-primary dark:text-dark-primary tabular-nums">10+</div>
+          <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Books &amp; PDFs</div>
+        </div>
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-3 border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+          <div class="font-mono text-title-lg text-light-primary dark:text-dark-primary tabular-nums">15</div>
+          <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Story Beats</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: DAY & DARK THEME SETTINGS
+         ========================================================= -->
+    <section id="m-theme" class="scroll-mt-28 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Theme &amp; Studio Settings</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Switch between Day (Crisp Gallery) and Dark (Night Set) modes.</p>
+        </div>
+        <span id="theme-status-chip" class="px-2.5 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">DAY</span>
+      </div>
+
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-xl p-4 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-4">
+        <!-- Day / Dark Mode Selector Cards -->
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" id="btn-theme-light" onclick="applyTheme(&#39;light&#39;)" class="p-3.5 rounded-lg border-2 border-light-primary bg-light-surface text-light-on-surface flex flex-col gap-2 text-left cursor-pointer transition-all">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">light_mode</span>
+              <span id="check-light" class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">check_circle</span>
+            </div>
+            <div>
+              <div class="font-body text-label-lg">Day Theme</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant">Crisp Gallery · Light</div>
+            </div>
+            <div class="flex items-center gap-1.5 pt-1">
+              <span class="w-4 h-4 rounded-full bg-light-surface border border-light-outline-variant"></span>
+              <span class="w-4 h-4 rounded-full bg-light-surface-container-lowest border border-light-outline-variant"></span>
+              <span class="w-4 h-4 rounded-full bg-light-primary"></span>
+            </div>
+          </button>
+
+          <button type="button" id="btn-theme-dark" onclick="applyTheme(&#39;dark&#39;)" class="p-3.5 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-dark-surface text-dark-on-surface flex flex-col gap-2 text-left cursor-pointer transition-all">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">dark_mode</span>
+              <span id="check-dark" class="material-symbols-outlined text-[18px] text-dark-primary opacity-40" aria-hidden="true">radio_button_unchecked</span>
+            </div>
+            <div>
+              <div class="font-body text-label-lg">Dark Theme</div>
+              <div class="font-body text-body-sm text-dark-on-surface-variant">Night Studio · Dark</div>
+            </div>
+            <div class="flex items-center gap-1.5 pt-1">
+              <span class="w-4 h-4 rounded-full bg-dark-surface border border-dark-outline-variant"></span>
+              <span class="w-4 h-4 rounded-full bg-dark-surface-container border border-dark-outline-variant"></span>
+              <span class="w-4 h-4 rounded-full bg-dark-primary"></span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Language & Hotline Row -->
+        <div class="pt-3 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Preferred Audio / Subtitles</span>
+            <span id="pref-lang-label" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Tamil &amp; English</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setPrefLang(&#39;Tamil &amp; English&#39;)" class="pref-lang-btn px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm cursor-pointer">Tamil &amp; English</button>
+            <button type="button" onclick="setPrefLang(&#39;Tamil Only&#39;)" class="pref-lang-btn px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm cursor-pointer">Tamil Only</button>
+            <button type="button" onclick="setPrefLang(&#39;Subtitled World&#39;)" class="pref-lang-btn px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm cursor-pointer">Subtitled World</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: VIDEOS & YOUTUBE INTERVIEWS (DIRECT HYPERLINKS)
+         ========================================================= -->
+    <section id="m-videos" class="scroll-mt-28 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Videos &amp; Interviews</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Public YouTube links &amp; inline spotlight player.</p>
+        </div>
+      </div>
+
+      <!-- Featured Video Spotlight Stage -->
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-xl overflow-hidden border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col">
+        <div class="relative aspect-video bg-light-surface-container dark:bg-dark-surface-container cinema-grid-bg flex flex-col items-center justify-center p-4 text-center gap-2.5">
+          <iframe id="m-yt-iframe" class="absolute inset-0 w-full h-full border-0" src title="YouTube Cinema Spotlight" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen hidden></iframe>
+          <span id="m-vid-badge" class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-body text-label-sm">YouTube Interview · Tamil</span>
+          <a id="m-vid-title-link" href="https://www.youtube.com/watch?v=pMqimrkzpKg" target="_blank" rel="noopener" class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary underline-offset-4 hover:underline">Vetrimaaran on Script Discipline &amp; Realism</a>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <a id="m-vid-watch-link" href="https://www.youtube.com/watch?v=pMqimrkzpKg" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+              <span>Open on YouTube</span>
+            </a>
+            <button type="button" onclick="launchMobileEmbed()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+              <span>Inline Player</span>
+            </button>
+          </div>
+        </div>
+        <div class="px-4 py-2.5 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between">
+          <span id="m-vid-channel" class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Film Companion South</span>
+          <span id="m-vid-duration" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">42:18 · Free</span>
+        </div>
+      </div>
+
+      <!-- Video Filter Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" onclick="filterMobileVideos(&#39;all&#39;)" data-vfilter="all" class="m-vfilter-btn px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm shrink-0 cursor-pointer">All (12)</button>
+        <button type="button" onclick="filterMobileVideos(&#39;interview&#39;)" data-vfilter="interview" class="m-vfilter-btn px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm shrink-0 cursor-pointer">Interviews</button>
+        <button type="button" onclick="filterMobileVideos(&#39;essay&#39;)" data-vfilter="essay" class="m-vfilter-btn px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm shrink-0 cursor-pointer">Video Essays</button>
+        <button type="button" onclick="filterMobileVideos(&#39;regional&#39;)" data-vfilter="regional" class="m-vfilter-btn px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm shrink-0 cursor-pointer">Tamil &amp; Malayalam</button>
+      </div>
+
+      <!-- Direct Hyperlinks List -->
+      <ul id="m-video-list" class="flex flex-col gap-2"></ul>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: OPEN STUDY LIBRARY (BOOKS, PDFS & FREE TOOLS)
+         ========================================================= -->
+    <section id="m-library" class="scroll-mt-28 flex flex-col gap-3">
+      <div>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Free Books, Scripts &amp; Tools</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Public-domain archives, uploaded PDFs, and zero-cost software.</p>
+      </div>
+
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-3.5 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Study Progress</span>
+          <span id="m-progress-pct" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">0%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+          <div id="m-progress-bar" class="h-full bg-light-primary dark:bg-dark-primary rounded-full transition-all" style="width: 0%"></div>
+        </div>
+        <span id="m-progress-sub" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">0 of 6 modules studied</span>
+      </div>
+
+      <div class="flex flex-col gap-2.5" id="m-library-list">
+        <div id="m-library-cards" class="flex flex-col gap-2.5"></div>
+        <div class="grid grid-cols-3 gap-2">
+          <a href="https://www.writersolo.com/" target="_blank" rel="noopener" class="bg-light-surface-container-low dark:bg-dark-surface-container rounded-lg p-3 border border-light-outline-variant/50 dark:border-dark-outline-variant/50 text-center">
+            <div class="font-body text-label-sm text-light-primary dark:text-dark-primary">WriterSolo</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Script</div>
+          </a>
+          <a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener" class="bg-light-surface-container-low dark:bg-dark-surface-container rounded-lg p-3 border border-light-outline-variant/50 dark:border-dark-outline-variant/50 text-center">
+            <div class="font-body text-label-sm text-light-primary dark:text-dark-primary">DaVinci</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Edit/Color</div>
+          </a>
+          <a href="https://www.audacityteam.org/" target="_blank" rel="noopener" class="bg-light-surface-container-low dark:bg-dark-surface-container rounded-lg p-3 border border-light-outline-variant/50 dark:border-dark-outline-variant/50 text-center">
+            <div class="font-body text-label-sm text-light-primary dark:text-dark-primary">Audacity</div>
+            <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Audio</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: FILMMAKING GUIDES & PRE-PRODUCTION CHECKLIST
+         ========================================================= -->
+    <section id="m-guides" class="scroll-mt-28 flex flex-col gap-3">
+      <div>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Filmmaking Guides</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tap checklist items to track your short film prep.</p>
+      </div>
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-xl p-4 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Pre-Shoot Readiness</span>
+          <span id="m-check-pct" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">0 / 5</span>
+        </div>
+        <div id="m-checklist" class="flex flex-col gap-2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: REGIONAL CINEMA MASTERCLASSES
+         ========================================================= -->
+    <section id="m-regional" class="scroll-mt-28 flex flex-col gap-3">
+      <div>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Regional Cinema Hub</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tamil, Malayalam &amp; Subtitled World Cinema study tracks.</p>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-3.5 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Tamil Cinema (Kollywood)</span>
+            <span class="px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm">Tamil</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Vetrimaaran realism, P.C. Sreeram natural lighting, and non-linear Mani Ratnam staging.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-3.5 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">Malayalam New Wave (Mollywood)</span>
+            <span class="px-2 py-0.5 rounded-full bg-accent-container text-on-accent-container font-body text-label-sm">Subtitled</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dileesh Pothan ambient sound, micro-budget locations, and naturalistic ensemble framing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7: CRAFT & BEATS LAB
+         ========================================================= -->
+    <section id="m-craft" class="scroll-mt-28 flex flex-col gap-3">
+      <div>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Craft &amp; Beats Lab</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rule of Six priorities &amp; Save the Cat 15-beat quick inspector.</p>
+      </div>
+      <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-xl p-4 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="showCraftTab(&#39;angles&#39;)" id="tab-angles" class="px-3 py-1.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm cursor-pointer">Camera Angles</button>
+          <button type="button" onclick="showCraftTab(&#39;beats&#39;)" id="tab-beats" class="px-3 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm cursor-pointer">15 Story Beats</button>
+          <button type="button" onclick="showCraftTab(&#39;rule6&#39;)" id="tab-rule6" class="px-3 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm cursor-pointer">Rule of Six</button>
+        </div>
+        <div id="m-craft-body" class="flex flex-col gap-2"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 8: MOBILE SHOT LIST CARDS
+         ========================================================= -->
+    <section id="m-shots" class="scroll-mt-28 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Shot List Cards</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tap a shot to cycle status (Planned → Ready → Shot).</p>
+        </div>
+        <button type="button" onclick="addMobileShot()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+          <span>Add</span>
+        </button>
+      </div>
+      <div id="m-shot-list" class="flex flex-col gap-2"></div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 8.5: TIPS & QUICK RESOURCES HUB
+         ========================================================= -->
+    <section id="m-tips" class="scroll-mt-28 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Tips &amp; Quick Resources Hub</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">On-set rules, free software &amp; instant PDFs.</p>
+        </div>
+        <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">FREE</span>
+      </div>
+
+      <!-- Quick Open-Access Tools & PDFs -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="../../uploads/boords-camera-angles-7d9cbf.pdf" target="_blank" rel="noopener" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-3 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-1">
+          <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">picture_as_pdf</span>
+          <div class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">16 Camera Angles</div>
+          <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Visual PDF</div>
+        </a>
+        <a href="../../uploads/save-the-cat-screenplay-957200.pdf" target="_blank" rel="noopener" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-3 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-1">
+          <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">auto_stories</span>
+          <div class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">15 Story Beats</div>
+          <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Screenplay PDF</div>
+        </a>
+        <a href="https://www.writersolo.com/" target="_blank" rel="noopener" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-3 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-1">
+          <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">edit_document</span>
+          <div class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">WriterSolo</div>
+          <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Free Script App</div>
+        </a>
+        <a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-3 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-1">
+          <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">movie_edit</span>
+          <div class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">DaVinci Resolve</div>
+          <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Free Edit &amp; Color</div>
+        </a>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" onclick="setMobileTipsStage(&#39;all&#39;, this)" class="m-tip-chip px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm shrink-0 cursor-pointer">All Tips</button>
+        <button type="button" onclick="setMobileTipsStage(&#39;pre&#39;, this)" class="m-tip-chip px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm shrink-0 cursor-pointer">Pre-Prod</button>
+        <button type="button" onclick="setMobileTipsStage(&#39;onset&#39;, this)" class="m-tip-chip px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm shrink-0 cursor-pointer">On-Set</button>
+        <button type="button" onclick="setMobileTipsStage(&#39;post&#39;, this)" class="m-tip-chip px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm shrink-0 cursor-pointer">Edit &amp; Sound</button>
+      </div>
+
+      <!-- Dynamic Mobile Tips List -->
+      <div id="m-tips-list" class="flex flex-col gap-2"></div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 9: JOIN STUDY TRACK (LEAD CAPTURE)
+         ========================================================= -->
+    <section id="m-join" class="scroll-mt-28 pb-6 flex flex-col gap-3">
+      <div>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Join Study Track</h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Free weekly study notes &amp; regional cinema breakdowns.</p>
+      </div>
+      <form onsubmit="submitMobileLead(event)" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-xl p-4 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <label for="m-lead-name" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">Full Name</label>
+          <input id="m-lead-name" type="text" required placeholder="e.g. Karthik Subramanian" class="w-full rounded-md border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="m-lead-contact" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">Phone or Email</label>
+          <input id="m-lead-contact" type="text" required placeholder="+91 98400 12345" class="w-full rounded-md border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg cursor-pointer">Register Free</button>
+        <div id="m-lead-msg" hidden class="p-2.5 rounded-md bg-success-container text-on-success-container font-body text-body-sm">Registered! Study pack links sent.</div>
+      </form>
+    </section>
+
+    <!-- =========================================================
+         SECTION 10: PRIVATE ADMIN ACCESS (PIN PROTECTED)
+         ========================================================= -->
+    <section id="m-admin" hidden class="scroll-mt-28 pb-6 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface">Admin Leads Access</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Private filmmaker lead sheet protected by studio PIN.</p>
+        </div>
+        <span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-body text-label-sm">PIN</span>
+      </div>
+
+      <!-- Locked State -->
+      <div id="m-admin-lock" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-xl p-4 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+          </span>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Enter your 4-digit studio admin PIN to view captured leads.</p>
+        </div>
+        <form onsubmit="unlockMobileAdmin(event)" class="flex flex-col gap-2.5">
+          <input id="m-admin-pin" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit PIN" class="w-full text-center rounded-md border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-mono text-mono-md tracking-widest">
+          <p id="m-pin-error" hidden class="font-body text-body-sm text-light-error">Incorrect PIN. Please try again.</p>
+          <button type="submit" class="w-full py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg cursor-pointer">Unlock Leads</button>
+        </form>
+      </div>
+
+      <!-- Unlocked Leads List -->
+      <div id="m-admin-panel" hidden class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-xl p-4 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span id="m-admin-count" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">3 leads</span>
+          <button type="button" onclick="lockMobileAdmin()" class="px-2.5 py-1 rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm cursor-pointer">Lock</button>
+        </div>
+        <div id="m-admin-leads-list" class="flex flex-col gap-2"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile App Bottom Navigation Bar -->
+  <nav aria-label="Mobile app navigation" class="sticky bottom-0 z-40 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur border-t border-light-outline-variant/70 dark:border-dark-outline-variant/70 px-2 py-1.5">
+    <div class="max-w-md mx-auto grid grid-cols-5 gap-1">
+      <a href="#m-overview" class="flex flex-col items-center justify-center py-1 rounded-md text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span class="font-body text-label-sm">Home</span>
+      </a>
+      <a href="#m-videos" class="flex flex-col items-center justify-center py-1 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_display</span>
+        <span class="font-body text-label-sm">Videos</span>
+      </a>
+      <a href="#m-library" class="flex flex-col items-center justify-center py-1 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+        <span class="font-body text-label-sm">Library</span>
+      </a>
+      <a href="#m-craft" class="flex flex-col items-center justify-center py-1 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">architecture</span>
+        <span class="font-body text-label-sm">Craft</span>
+      </a>
+      <a href="#m-theme" class="flex flex-col items-center justify-center py-1 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">contrast</span>
+        <span class="font-body text-label-sm">Theme</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // --- Day & Dark Theme Persistence ---
+    var currentTheme = 'light';
+    try {
+      var savedTheme = localStorage.getItem('itf_theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') currentTheme = savedTheme;
+    } catch (e) {}
+
+    function applyTheme(mode) {
+      currentTheme = mode === 'dark' ? 'dark' : 'light';
+      var root = document.documentElement;
+      if (currentTheme === 'dark') {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+      try { localStorage.setItem('itf_theme', currentTheme); } catch (e) {}
+
+      var hIcon = document.getElementById('header-theme-icon');
+      var hLabel = document.getElementById('header-theme-label');
+      var chip = document.getElementById('theme-status-chip');
+      var btnLight = document.getElementById('btn-theme-light');
+      var btnDark = document.getElementById('btn-theme-dark');
+      var chkLight = document.getElementById('check-light');
+      var chkDark = document.getElementById('check-dark');
+
+      if (currentTheme === 'dark') {
+        if (hIcon) hIcon.textContent = 'light_mode';
+        if (hLabel) hLabel.textContent = 'Dark';
+        if (chip) chip.textContent = 'DARK';
+        if (btnDark) btnDark.className = 'p-3.5 rounded-lg border-2 border-dark-primary bg-dark-surface text-dark-on-surface flex flex-col gap-2 text-left cursor-pointer transition-all';
+        if (btnLight) btnLight.className = 'p-3.5 rounded-lg border border-dark-outline-variant bg-light-surface text-light-on-surface flex flex-col gap-2 text-left cursor-pointer transition-all';
+        if (chkDark) { chkDark.textContent = 'check_circle'; chkDark.classList.remove('opacity-40'); }
+        if (chkLight) { chkLight.textContent = 'radio_button_unchecked'; chkLight.classList.add('opacity-40'); }
+      } else {
+        if (hIcon) hIcon.textContent = 'dark_mode';
+        if (hLabel) hLabel.textContent = 'Day';
+        if (chip) chip.textContent = 'DAY';
+        if (btnLight) btnLight.className = 'p-3.5 rounded-lg border-2 border-light-primary bg-light-surface text-light-on-surface flex flex-col gap-2 text-left cursor-pointer transition-all';
+        if (btnDark) btnDark.className = 'p-3.5 rounded-lg border border-light-outline-variant bg-dark-surface text-dark-on-surface flex flex-col gap-2 text-left cursor-pointer transition-all';
+        if (chkLight) { chkLight.textContent = 'check_circle'; chkLight.classList.remove('opacity-40'); }
+        if (chkDark) { chkDark.textContent = 'radio_button_unchecked'; chkDark.classList.add('opacity-40'); }
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    }
+
+    function setPrefLang(lang) {
+      var lbl = document.getElementById('pref-lang-label');
+      if (lbl) lbl.textContent = lang;
+      document.querySelectorAll('.pref-lang-btn').forEach(function (b) {
+        var active = b.textContent.trim() === lang;
+        b.className = active
+          ? 'pref-lang-btn px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm cursor-pointer'
+          : 'pref-lang-btn px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm cursor-pointer';
+      });
+    }
+
+    // --- Verified Public YouTube Videos ---
+    var M_VIDEOS = [
+      { id: 'v1', videoId: 'pMqimrkzpKg', title: 'Vetrimaaran on Script Discipline & Realism', channel: 'Film Companion South', cat: 'regional', type: 'interview', lang: 'Tamil', dur: '42:18' },
+      { id: 'v2', videoId: '7OX6rA1Q_WE', title: 'P.C. Sreeram — Painting with Natural Light', channel: 'Baradwaj Rangan', cat: 'regional', type: 'interview', lang: 'Tamil', dur: '34:10' },
+      { id: 'v3', videoId: 'aI72QLEzY9A', title: 'Dileesh Pothan — Directing Ensemble Realism', channel: 'Cue Studio', cat: 'regional', type: 'interview', lang: 'Malayalam', dur: '28:45' },
+      { id: 'v4', videoId: 'CZ76u0WHXXI', title: 'Roger Deakins — Motivated Lighting & Exposure', channel: 'Team Deakins', cat: 'interview', type: 'interview', lang: 'English', dur: '31:20' },
+      { id: 'v5', videoId: '4ZBE-BbD7T8', title: 'Bong Joon-ho — Storyboarding Every Frame', channel: 'Academy Originals', cat: 'interview', type: 'interview', lang: 'Subtitled', dur: '14:52' },
+      { id: 'v6', videoId: 's49Al2CMfTI', title: 'Walter Murch — The Rule of Six in Editing', channel: 'Film Courage', cat: 'interview', type: 'interview', lang: 'English', dur: '22:15' },
+      { id: 'v7', videoId: 'wLfZL9PZI9k', title: 'Ultimate Guide to Camera Angles & Framing', channel: 'StudioBinder', cat: 'essay', type: 'essay', lang: 'English', dur: '16:40' },
+      { id: 'v8', videoId: 'jGc-K7giqKM', title: 'Kurosawa — Composing Movement in Frame', channel: 'Every Frame a Painting', cat: 'essay', type: 'essay', lang: 'English', dur: '08:27' },
+      { id: 'v9', videoId: 'CGGUXAMliqM', title: 'The History & Science of Aspect Ratios', channel: 'Filmmaker IQ', cat: 'essay', type: 'essay', lang: 'English', dur: '19:05' },
+      { id: 'v10', videoId: 'ZbUTyMC8_X8', title: 'Lighting Ratios & Three-Point Setup', channel: 'Filmmaker IQ', cat: 'essay', type: 'essay', lang: 'English', dur: '17:30' },
+      { id: 'v11', videoId: 'jCtM2LDThzQ', title: 'Malayalam New Wave — Visual & Sound Craft', channel: 'Cinema Beyond', cat: 'regional', type: 'essay', lang: 'English', dur: '15:12' },
+      { id: 'v12', videoId: 'LWXeO6XKgM0', title: 'Tamil Screenwriting Roundtable', channel: 'Galatta Plus', cat: 'regional', type: 'interview', lang: 'Tamil', dur: '48:00' }
+    ];
+
+    var activeSpotId = 'v1';
+    var activeVFilter = 'all';
+
+    function selectMobileVideo(id) {
+      var v = M_VIDEOS.find(function (x) { return x.id === id; });
+      if (!v) return;
+      activeSpotId = id;
+      var url = 'https://www.youtube.com/watch?v=' + v.videoId;
+      var iframe = document.getElementById('m-yt-iframe');
+      if (iframe) { iframe.hidden = true; iframe.src = ''; }
+      document.getElementById('m-vid-badge').textContent = (v.type === 'essay' ? 'Video Essay' : 'YouTube Interview') + ' · ' + v.lang;
+      var tl = document.getElementById('m-vid-title-link');
+      tl.textContent = v.title; tl.href = url;
+      document.getElementById('m-vid-watch-link').href = url;
+      document.getElementById('m-vid-channel').textContent = v.channel;
+      document.getElementById('m-vid-duration').textContent = v.dur + ' · Free';
+    }
+
+    function launchMobileEmbed() {
+      var v = M_VIDEOS.find(function (x) { return x.id === activeSpotId; });
+      if (!v) return;
+      var iframe = document.getElementById('m-yt-iframe');
+      iframe.src = 'https://www.youtube.com/embed/' + v.videoId + '?autoplay=1';
+      iframe.hidden = false;
+    }
+
+    function filterMobileVideos(f) {
+      activeVFilter = f;
+      document.querySelectorAll('.m-vfilter-btn').forEach(function (b) {
+        var on = b.getAttribute('data-vfilter') === f;
+        b.className = on
+          ? 'm-vfilter-btn px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm shrink-0 cursor-pointer'
+          : 'm-vfilter-btn px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm shrink-0 cursor-pointer';
+      });
+      renderMobileVideos();
+    }
+
+    function renderMobileVideos() {
+      var list = M_VIDEOS.filter(function (v) {
+        if (activeVFilter === 'all') return true;
+        if (activeVFilter === 'regional') return v.cat === 'regional';
+        return v.type === activeVFilter;
+      });
+      document.getElementById('m-video-list').innerHTML = list.map(function (v) {
+        var url = 'https://www.youtube.com/watch?v=' + v.videoId;
+        return '<li class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-3 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-center justify-between gap-2">' +
+          '<div class="min-w-0 flex-1">' +
+            '<a href="' + url + '" target="_blank" rel="noopener" class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary block truncate underline-offset-2 hover:underline">' + escapeHtml(v.title) + '</a>' +
+            '<div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + escapeHtml(v.channel) + ' · ' + v.lang + ' · ' + v.dur + '</div>' +
+          '</div>' +
+          '<button type="button" onclick="selectMobileVideo(\'' + v.id + '\')" class="px-2.5 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm shrink-0 cursor-pointer">Load</button>' +
+        '</li>';
+      }).join('');
+    }
+
+    // --- Pre-Shoot Checklist ---
+    var M_CHECKS = [
+      { id: 'c1', text: 'Lock 15-beat screenplay outline (Save the Cat)', done: false },
+      { id: 'c2', text: 'Assign 16-angle camera coverage per scene', done: false },
+      { id: 'c3', text: 'Record ambient room tone & wild dialogue', done: false },
+      { id: 'c4', text: 'Check natural light direction (Golden Hour)', done: false },
+      { id: 'c5', text: 'Export proxy dailies in DaVinci Resolve', done: false }
+    ];
+
+    function toggleCheck(id) {
+      var item = M_CHECKS.find(function (c) { return c.id === id; });
+      if (item) item.done = !item.done;
+      renderChecks();
+    }
+
+    function renderChecks() {
+      var doneCount = M_CHECKS.filter(function (c) { return c.done; }).length;
+      document.getElementById('m-check-pct').textContent = doneCount + ' / ' + M_CHECKS.length;
+      document.getElementById('m-checklist').innerHTML = M_CHECKS.map(function (c) {
+        return '<button type="button" onclick="toggleCheck(\'' + c.id + '\')" class="flex items-center gap-2.5 text-left p-2 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container cursor-pointer">' +
+          '<span class="material-symbols-outlined text-[18px] ' + (c.done ? 'text-success' : 'text-light-outline dark:text-dark-outline') + '" aria-hidden="true">' + (c.done ? 'check_box' : 'check_box_outline_blank') + '</span>' +
+          '<span class="font-body text-body-md ' + (c.done ? 'line-through text-light-on-surface-variant dark:text-dark-on-surface-variant' : 'text-light-on-surface dark:text-dark-on-surface') + '">' + escapeHtml(c.text) + '</span>' +
+        '</button>';
+      }).join('');
+    }
+
+    // --- Craft & Beats Lab ---
+    var CRAFT_DATA = {
+      angles: [
+        { k: 'Establishing / Wide', v: 'Grounds geography, weather, and social scale before character beats.' },
+        { k: 'Low Angle', v: 'Elevates power, threat, or heroic stature against the skyline.' },
+        { k: 'Dutch Tilt', v: 'Signals psychological disorientation or moral fracture.' },
+        { k: 'Over-the-Shoulder (OTS)', v: 'Anchors dialogue tension and spatial eyelines.' }
+      ],
+      beats: [
+        { k: '01 · Opening Image', v: 'Visual snapshot of the protagonist\'s flawed world.' },
+        { k: '04 · Catalyst', v: 'Inciting disruption that forces a choice.' },
+        { k: '09 · Midpoint', v: 'False victory or false defeat; stakes lock in.' },
+        { k: '13 · Finale', v: 'Protagonist synthesizes the theme to resolve the conflict.' }
+      ],
+      rule6: [
+        { k: '1 · Emotion (51%)', v: 'How the cut makes the audience feel comes first.' },
+        { k: '2 · Story (23%)', v: 'Does the cut advance the narrative beat?' },
+        { k: '3 · Rhythm (10%)', v: 'Musical pacing of the scene.' },
+        { k: '4 · Eye-Trace (7%)', v: 'Where the viewer\'s eye lands across frames.' }
+      ]
+    };
+
+    function showCraftTab(tab) {
+      ['angles', 'beats', 'rule6'].forEach(function (t) {
+        var btn = document.getElementById('tab-' + t);
+        if (!btn) return;
+        btn.className = t === tab
+          ? 'px-3 py-1.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm cursor-pointer'
+          : 'px-3 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm cursor-pointer';
+      });
+      document.getElementById('m-craft-body').innerHTML = CRAFT_DATA[tab].map(function (row) {
+        return '<div class="p-2.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container">' +
+          '<div class="font-body text-label-md text-light-primary dark:text-dark-primary">' + escapeHtml(row.k) + '</div>' +
+          '<div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + escapeHtml(row.v) + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // --- Shot List ---
+    var M_SHOTS = [
+      { id: 's1', code: '01A', lens: '24mm', desc: 'EXT. TEA STALL — DAWN · Wide establishing', status: 'Shot' },
+      { id: 's2', code: '01B', lens: '50mm', desc: 'INT. TEA STALL · OTS protagonist receives call', status: 'Ready' },
+      { id: 's3', code: '02A', lens: '85mm', desc: 'CLOSE-UP · Hands trembling over script pages', status: 'Planned' }
+    ];
+
+    function cycleShotStatus(id) {
+      var s = M_SHOTS.find(function (x) { return x.id === id; });
+      if (!s) return;
+      s.status = s.status === 'Planned' ? 'Ready' : (s.status === 'Ready' ? 'Shot' : 'Planned');
+      renderShots();
+    }
+
+    function addMobileShot() {
+      var n = M_SHOTS.length + 1;
+      M_SHOTS.push({ id: 's' + n, code: '0' + n + 'A', lens: '35mm', desc: 'NEW SCENE · Medium tracking shot', status: 'Planned' });
+      renderShots();
+    }
+
+    function renderShots() {
+      document.getElementById('m-shot-list').innerHTML = M_SHOTS.map(function (s) {
+        var badge = s.status === 'Shot' ? 'bg-success-container text-on-success-container' : (s.status === 'Ready' ? 'bg-warning-container text-on-warning-container' : 'bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant');
+        return '<button type="button" onclick="cycleShotStatus(\'' + s.id + '\')" class="w-full text-left bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-3 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-center justify-between gap-2 cursor-pointer">' +
+          '<div class="min-w-0">' +
+            '<div class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">' + escapeHtml(s.code) + ' · ' + escapeHtml(s.lens) + '</div>' +
+            '<div class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface truncate">' + escapeHtml(s.desc) + '</div>' +
+          '</div>' +
+          '<span class="px-2.5 py-0.5 rounded-full font-body text-label-sm shrink-0 ' + badge + '">' + s.status + '</span>' +
+        '</button>';
+      }).join('');
+    }
+
+    function submitMobileLead(e) {
+      e.preventDefault();
+      var nameEl = document.getElementById('m-lead-name');
+      var contactEl = document.getElementById('m-lead-contact');
+      var name = nameEl ? nameEl.value.trim() : '';
+      var contact = contactEl ? contactEl.value.trim() : '';
+      if (name && contact) {
+        try {
+          var existing = JSON.parse(localStorage.getItem('itf_leads') || '[]');
+          existing.unshift({ name: name, contact: contact, track: 'Study Track' });
+          localStorage.setItem('itf_leads', JSON.stringify(existing));
+        } catch (err) {}
+      }
+      document.getElementById('m-lead-msg').hidden = false;
+      e.target.reset();
+    }
+
+    // --- Tips & Quick Resources Hub ---
+    var M_TIPS = [
+      { stage: 'onset', tag: 'Kollywood · On-Set', title: 'Rehearse Before Locking Marks', tip: 'Vetrimaaran: Let actors walk the real location first, then place camera tracks around their truth.', url: 'https://www.youtube.com/watch?v=pMqimrkzpKg' },
+      { stage: 'onset', tag: 'Hollywood · Lighting', title: 'One Soft Source Over Five Lights', tip: 'Roger Deakins: Shape one diffused key source with negative fill instead of cluttering the set.', url: 'https://www.youtube.com/watch?v=CZ76u0WHXXI' },
+      { stage: 'post', tag: 'Editing · Rule of Six', title: 'Cut for Emotion, Not Continuity', tip: 'Walter Murch: Emotion carries 51% of every cut; spatial continuity is only 4%.', url: 'https://www.studiobinder.com/blog/walter-murch-rule-of-six/' },
+      { stage: 'pre', tag: 'Mollywood · Blocking', title: 'Ensemble Staging in Tight Rooms', tip: 'Dileesh Pothan: Block overlapping action and natural dialogue rhythm before setting the lens.', url: 'https://www.youtube.com/watch?v=aI72QLEzY9A' },
+      { stage: 'pre', tag: 'Scripts · Free Archive', title: 'Read 3 Scripts Before Writing 1', tip: 'IMSDb: Study scene pacing and white-space formatting from produced screenplays.', url: 'https://imsdb.com/all-scripts.html' },
+      { stage: 'post', tag: 'Audio · Free Tool', title: 'Clean Location Dialogue First', tip: 'Audacity: Record 30s of room tone at every location and clean dialogue before scoring.', url: 'https://www.audacityteam.org/' }
+    ];
+    var mTipStage = 'all';
+
+    function setMobileTipsStage(stage, btn) {
+      mTipStage = stage;
+      document.querySelectorAll('.m-tip-chip').forEach(function (b) {
+        b.className = b === btn
+          ? 'm-tip-chip px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm shrink-0 cursor-pointer'
+          : 'm-tip-chip px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm shrink-0 cursor-pointer';
+      });
+      renderMobileTips();
+    }
+
+    function renderMobileTips() {
+      var list = mTipStage === 'all' ? M_TIPS : M_TIPS.filter(function (t) { return t.stage === mTipStage; });
+      var el = document.getElementById('m-tips-list');
+      if (!el) return;
+      el.innerHTML = list.map(function (t) {
+        return '<a href="' + t.url + '" target="_blank" rel="noopener" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-3 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex flex-col gap-1.5">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<span class="px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm">' + escapeHtml(t.tag) + '</span>' +
+            '<span class="font-body text-label-sm text-light-primary dark:text-dark-primary">Open →</span>' +
+          '</div>' +
+          '<div class="font-body text-title-md text-light-on-surface dark:text-dark-on-surface">' + escapeHtml(t.title) + '</div>' +
+          '<div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + escapeHtml(t.tip) + '</div>' +
+        '</a>';
+      }).join('');
+    }
+
+    // --- Mobile Open Study Library & Progress (starts 0% / not studied) ---
+    var M_LIBRARY = [
+      { id: 'ml-1', title: 'Rule of Six & In the Blink of an Eye — Walter Murch', sub: 'Open Guide · No Login Required', url: 'https://www.studiobinder.com/blog/walter-murch-rule-of-six/' },
+      { id: 'ml-2', title: 'AFTRS Filmmaking Craft Handbook (Free PDF)', sub: 'Direct PDF · Blocking, Framing & 180° Rule', url: 'https://medialab.aftrs.edu.au/wp-content/uploads/2021/07/AFTRS16_Filmmaking.pdf' },
+      { id: 'ml-3', title: 'How to Make a Film! Production Manual (Free PDF)', sub: 'Direct PDF · Directing, Sound & Post', url: 'https://filmvasternorrland.se/media/sowf2cwn/170x240_filmhandbok_eng_webb.pdf' },
+      { id: 'ml-4', title: 'IMSDb — Free Feature Screenplays', sub: '1,200+ Public Screenplays', url: 'https://imsdb.com/all-scripts.html' },
+      { id: 'ml-5', title: 'Boords Camera Angles Field Guide (PDF)', sub: 'Local Studio Reference · 16 Angles', url: '../../uploads/boords-camera-angles-7d9cbf.pdf' },
+      { id: 'ml-6', title: 'Save the Cat! Beat Sheet Guide (PDF)', sub: 'Local Studio Reference · 15 Beats', url: '../../uploads/save-the-cat-screenplay-957200.pdf' }
+    ];
+    var mStudiedIds = (function () {
+      try { return JSON.parse(localStorage.getItem('itf_mobile_studied_ids') || '[]'); } catch (e) { return []; }
+    })();
+
+    function toggleMobileStudied(id) {
+      var idx = mStudiedIds.indexOf(id);
+      if (idx === -1) mStudiedIds.push(id); else mStudiedIds.splice(idx, 1);
+      try { localStorage.setItem('itf_mobile_studied_ids', JSON.stringify(mStudiedIds)); } catch (e) {}
+      renderMobileLibrary();
+    }
+
+    function renderMobileLibrary() {
+      var pct = Math.round((mStudiedIds.length / M_LIBRARY.length) * 100);
+      var pctEl = document.getElementById('m-progress-pct');
+      var barEl = document.getElementById('m-progress-bar');
+      var subEl = document.getElementById('m-progress-sub');
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (barEl) barEl.style.width = pct + '%';
+      if (subEl) subEl.textContent = mStudiedIds.length + ' of ' + M_LIBRARY.length + ' modules studied';
+      var container = document.getElementById('m-library-cards');
+      if (!container) return;
+      container.innerHTML = M_LIBRARY.map(function (item) {
+        var done = mStudiedIds.indexOf(item.id) !== -1;
+        return '<div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low rounded-lg p-3.5 border ' + (done ? 'border-success/60' : 'border-light-outline-variant/60 dark:border-dark-outline-variant/60') + ' flex flex-col gap-2.5">' +
+          '<div class="min-w-0">' +
+            '<div class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface">' + escapeHtml(item.title) + '</div>' +
+            '<div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + escapeHtml(item.sub) + '</div>' +
+          '</div>' +
+          '<div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">' +
+            '<button type="button" onclick="toggleMobileStudied(\'' + item.id + '\')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md ' + (done ? 'bg-success-container text-on-success-container' : 'bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface') + ' font-body text-label-sm cursor-pointer">' +
+              '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">' + (done ? 'check_circle' : 'radio_button_unchecked') + '</span>' +
+              '<span>' + (done ? 'Studied' : 'Mark Studied') + '</span>' +
+            '</button>' +
+            '<a href="' + item.url + '" target="_blank" rel="noopener" class="font-body text-label-sm text-light-primary dark:text-dark-primary hover:underline">Open →</a>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // --- Mobile Admin Leads (PIN: 1011, hidden from front dashboard) ---
+    var M_DEFAULT_LEADS = [];
+
+    function unlockMobileAdmin(e) {
+      e.preventDefault();
+      var pinEl = document.getElementById('m-admin-pin');
+      var errEl = document.getElementById('m-pin-error');
+      if (pinEl && pinEl.value.trim() === '1011') {
+        document.getElementById('m-admin-lock').hidden = true;
+        document.getElementById('m-admin-panel').hidden = false;
+        pinEl.value = '';
+        if (errEl) errEl.hidden = true;
+        renderMobileAdminLeads();
+      } else if (errEl) {
+        errEl.hidden = false;
+      }
+    }
+
+    function lockMobileAdmin() {
+      document.getElementById('m-admin-lock').hidden = false;
+      document.getElementById('m-admin-panel').hidden = true;
+      var errEl = document.getElementById('m-pin-error');
+      if (errEl) errEl.hidden = true;
+    }
+
+    function renderMobileAdminLeads() {
+      var list = M_DEFAULT_LEADS.slice();
+      try {
+        var saved = JSON.parse(localStorage.getItem('itf_leads') || '[]');
+        if (Array.isArray(saved) && saved.length > 0) list = saved;
+      } catch (e) {}
+      var cnt = document.getElementById('m-admin-count');
+      if (cnt) cnt.textContent = list.length + ' leads';
+      var el = document.getElementById('m-admin-leads-list');
+      if (!el) return;
+      if (list.length === 0) {
+        el.innerHTML = '<p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant py-3 text-center">No leads submitted yet.</p>';
+        return;
+      }
+      el.innerHTML = list.slice(0, 6).map(function (l) {
+        return '<div class="p-2.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-between gap-2">' +
+          '<div class="min-w-0">' +
+            '<div class="font-body text-label-md text-light-on-surface dark:text-dark-on-surface truncate">' + escapeHtml(l.name || 'Filmmaker') + '</div>' +
+            '<div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">' + escapeHtml(l.contact || l.phone || l.email || '') + '</div>' +
+          '</div>' +
+          '<span class="px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm shrink-0">' + escapeHtml(l.track || l.interest || 'Study Track') + '</span>' +
+        '</div>';
+      }).join('');
+    }
+
+    // Initialize
+    applyTheme(currentTheme);
+    renderMobileVideos();
+    renderMobileLibrary();
+    renderChecks();
+    showCraftTab('angles');
+    renderShots();
+    renderMobileTips();
+  </script>
+
+
+</body></html>

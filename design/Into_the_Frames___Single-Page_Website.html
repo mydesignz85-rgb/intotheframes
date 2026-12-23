@@ -1,0 +1,2015 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Into the Frames — Dynamic Filmmaking Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#D44D5C', 'on-accent': '#111111', 'accent-container': '#FFE4E6', 'on-accent-container': '#7A1D28',
+            'success': '#1A7F5A', 'on-success': '#FFFFFF', 'success-container': '#D3F4E5', 'on-success-container': '#0B4630',
+            'warning': '#B25E09', 'on-warning': '#FFFFFF', 'warning-container': '#FFEAD2', 'on-warning-container': '#5A2E00',
+            'light-primary': '#005154', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#0F6B6E', 'light-on-primary-container': '#FFFFFF',
+            'light-secondary': '#486364', 'light-on-secondary': '#FFFFFF', 'light-secondary-container': '#CAE8E9', 'light-on-secondary-container': '#193536',
+            'light-tertiary': '#6F3B18', 'light-on-tertiary': '#FFFFFF', 'light-tertiary-container': '#FFDBC9', 'light-on-tertiary-container': '#512302',
+            'light-error': '#BA1A1A', 'light-on-error': '#FFFFFF', 'light-error-container': '#FFDAD6', 'light-on-error-container': '#93000A',
+            'light-background': '#F7FAF9', 'light-on-background': '#181C1C', 'light-surface': '#F7FAF9', 'light-surface-dim': '#D8DBDA',
+            'light-surface-bright': '#FFFFFF', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F1F4F4',
+            'light-surface-container': '#ECEEEE', 'light-surface-container-high': '#E6E9E8', 'light-surface-container-highest': '#E0E3E3',
+            'light-on-surface': '#181C1C', 'light-surface-variant': '#DAE5E4', 'light-on-surface-variant': '#3F4949',
+            'light-outline': '#6F7979', 'light-outline-variant': '#BEC9C8', 'light-inverse-surface': '#2D3131', 'light-inverse-on-surface': '#EEF1F1', 'light-inverse-primary': '#87D3D6',
+            'dark-primary': '#87D3D6', 'dark-on-primary': '#003738', 'dark-primary-container': '#0F6B6E', 'dark-on-primary-container': '#9CE9EC',
+            'dark-secondary': '#B0CCCD', 'dark-on-secondary': '#1B3435', 'dark-secondary-container': '#304B4C', 'dark-on-secondary-container': '#CAE8E9',
+            'dark-surface': '#101414', 'dark-surface-container-lowest': '#0B0F0F', 'dark-surface-container-low': '#181C1C',
+            'dark-surface-container': '#1C2020', 'dark-surface-container-high': '#272B2B', 'dark-surface-container-highest': '#313636',
+            'dark-on-surface': '#E0E3E3', 'dark-on-surface-variant': '#BEC9C8', 'dark-outline': '#889393', 'dark-outline-variant': '#3F4949'
+          },
+          borderRadius: { 'sm': '6px', 'DEFAULT': '10px', 'md': '10px', 'lg': '16px', 'xl': '20px', 'full': '9999px' },
+          spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '48px', 'page-margin': '24px' },
+          fontFamily: {
+            'display': ['"Instrument Serif"', 'sans-serif'], 'headline': ['"Instrument Serif"', 'sans-serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'], 'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'], 'mono': ['"Spline Sans Mono"', 'monospace']
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+            'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }]
+          },
+          transitionDuration: { 'state-change': '120ms', 'surface-enter': '220ms', 'surface-exit': '150ms' }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .cinema-grid-bg {
+      background-image: linear-gradient(to right, rgba(0, 81, 84, 0.08) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(0, 81, 84, 0.08) 1px, transparent 1px);
+      background-size: 33.33% 33.33%;
+    }
+    html.dark .cinema-grid-bg {
+      background-image: linear-gradient(to right, rgba(135, 211, 214, 0.1) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(135, 211, 214, 0.1) 1px, transparent 1px);
+    }
+    html.dark body { background-color: #101414; color: #E0E3E3; }
+    html.dark .bg-light-surface { background-color: #101414 !important; }
+    html.dark .bg-light-surface\/95 { background-color: rgba(16, 20, 20, 0.95) !important; }
+    html.dark .bg-light-surface-container-lowest { background-color: #181C1C !important; }
+    html.dark .bg-light-surface-container-low { background-color: #1C2020 !important; }
+    html.dark .bg-light-surface-container { background-color: #272B2B !important; }
+    html.dark .bg-light-surface-container-high { background-color: #313636 !important; }
+    html.dark .text-light-on-surface { color: #E0E3E3 !important; }
+    html.dark .text-light-on-surface-variant { color: #BEC9C8 !important; }
+    html.dark .text-light-primary { color: #87D3D6 !important; }
+    html.dark .border-light-outline-variant,
+    html.dark .border-light-outline-variant\/60,
+    html.dark .border-light-outline-variant\/40 { border-color: rgba(63, 73, 73, 0.8) !important; }
+    html.dark .bg-light-secondary-container { background-color: #304B4C !important; }
+    html.dark .text-light-on-secondary-container { color: #CAE8E9 !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-screen antialiased transition-colors duration-state-change">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent Left Studio Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant/60 dark:border-dark-outline-variant/60 lg:sticky lg:top-0 lg:self-start">
+      <div class="p-5 flex flex-col gap-5">
+        <!-- Brand Mark -->
+        <button type="button" onclick="switchPage(&#39;overview&#39;)" class="flex items-center gap-3 text-left cursor-pointer">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBb8xPqSSm2Ja_37zDpIQIPHNSEKb8hOnrXTtqceHd3FzgKowGTStIzJxRdLmvRXD-P-ydLyTRYGYEZWH4EokU8KNUzsgxQxuDYs1W19YVbWFreX6Om3IFbnlDEPZM5twqRzB5WSFtmT-3puWibHDkuJ-zjHuGphYWixtLTa2MobWDtFBsRt5gZIrneLaTAgU7a84oHVX3ZyrJnCBuo2FK6TyVbLHMZiLX2qhxSbCdirZCDvR-ibwxYQUfP" alt="Into the Frames Camera Logo" class="w-10 h-10 rounded-md object-cover border border-light-outline-variant/60 bg-light-surface-container-lowest shrink-0" data-stitch-original-src="bca5a49ee6e926a4===../../images/camera_logo_black.jpg">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface leading-tight">Into the Frames</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dynamic Film Studio</span>
+          </div>
+        </button>
+
+        <!-- Dynamic Study Progress Card -->
+        <div class="bg-light-surface-container-lowest rounded-lg p-3.5 border border-light-outline-variant/60 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Study Progress</span>
+            <span id="sidebar-progress-pct" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+            <div id="sidebar-progress-bar" class="h-full bg-light-primary rounded-full transition-all duration-surface-enter" style="width: 0%"></div>
+          </div>
+          <span id="sidebar-progress-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">0 of 18 modules studied</span>
+        </div>
+
+        <!-- Single-Page Multi-View Navigation -->
+        <nav class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0" aria-label="Dashboard pages">
+          <button type="button" data-nav-page="overview" onclick="switchPage(&#39;overview&#39;)" class="nav-page-btn inline-flex items-center gap-2.5 px-3 py-2 rounded-md bg-light-secondary-container text-light-on-secondary-container shrink-0 cursor-pointer text-left">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Studio Overview</span>
+          </button>
+          <button type="button" data-nav-page="library" onclick="switchPage(&#39;library&#39;)" class="nav-page-btn inline-flex items-center justify-between gap-2.5 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0 cursor-pointer text-left">
+            <span class="inline-flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Videos &amp; Books</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">18</span>
+          </button>
+          <button type="button" data-nav-page="guides" onclick="switchPage(&#39;guides&#39;)" class="nav-page-btn inline-flex items-center justify-between gap-2.5 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0 cursor-pointer text-left">
+            <span class="inline-flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">library_books</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Filmmaking Guides</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">8</span>
+          </button>
+          <button type="button" data-nav-page="videos" onclick="switchPage(&#39;videos&#39;)" class="nav-page-btn inline-flex items-center justify-between gap-2.5 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0 cursor-pointer text-left">
+            <span class="inline-flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_display</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Video &amp; Interviews</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">10</span>
+          </button>
+          <button type="button" data-nav-page="tips" onclick="switchPage(&#39;tips&#39;)" class="nav-page-btn inline-flex items-center justify-between gap-2.5 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0 cursor-pointer text-left">
+            <span class="inline-flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tips_and_updates</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Tips &amp; Quick Hub</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">12</span>
+          </button>
+          <button type="button" data-nav-page="regional" onclick="switchPage(&#39;regional&#39;)" class="nav-page-btn inline-flex items-center justify-between gap-2.5 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0 cursor-pointer text-left">
+            <span class="inline-flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">public</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Regional Cinema</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">8</span>
+          </button>
+          <button type="button" data-nav-page="creators" onclick="switchPage(&#39;creators&#39;)" class="nav-page-btn inline-flex items-center justify-between gap-2.5 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0 cursor-pointer text-left">
+            <span class="inline-flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">architecture</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Craft &amp; Beats Lab</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">16</span>
+          </button>
+          <button type="button" data-nav-page="storyboard" onclick="switchPage(&#39;storyboard&#39;)" class="nav-page-btn inline-flex items-center justify-between gap-2.5 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0 cursor-pointer text-left">
+            <span class="inline-flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_carousel</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Shot List Editor</span>
+            </span>
+            <span id="sidebar-shot-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm">6</span>
+          </button>
+          <button type="button" data-nav-page="leads" onclick="switchPage(&#39;leads&#39;)" class="nav-page-btn inline-flex items-center gap-2.5 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0 cursor-pointer text-left">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Lead Capture</span>
+          </button>
+        </nav>
+
+        <!-- Studio Hotline Card -->
+        <div class="hidden lg:flex flex-col gap-2 bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">call</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Studio Hotline</span>
+          </div>
+          <a href="tel:+918056469933" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums hover:underline">+918056469933</a>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tamil, English &amp; Subtitled World Cinema study support.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dynamic Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Utility Bar -->
+      <header class="sticky top-0 z-30 bg-light-surface/95 border-b border-light-outline-variant/60 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-container text-on-accent-container">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">translate</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Tamil, English &amp; Subtitled</span>
+          </span>
+          <span id="active-page-breadcrumb" data-design-text-token="body-sm" class="hidden md:inline font-body text-body-sm text-light-on-surface-variant">Studio Overview</span>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" id="desktop-theme-btn" onclick="toggleTheme()" aria-label="Toggle Day or Dark theme" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high border border-light-outline-variant/60 transition-colors duration-state-change cursor-pointer">
+            <span id="desktop-theme-icon" class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">dark_mode</span>
+            <span id="desktop-theme-label" data-design-text-token="label-md" class="font-body text-label-md">Day Theme</span>
+          </button>
+          <a href="tel:+918056469933" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">call</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">+918056469933</span>
+          </a>
+          <button type="button" onclick="switchPage(&#39;leads&#39;)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md" class="font-body text-label-md">Join Study Track</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 lg:p-8 flex flex-col gap-12 max-w-6xl w-full mx-auto">
+
+        <!-- =========================================================
+             SECTION 1: STUDIO OVERVIEW (DYNAMIC BENTO COMMAND CENTER)
+             ========================================================= -->
+        <section id="page-overview" class="dashboard-page scroll-mt-20 flex flex-col gap-8">
+          <!-- Modern Asymmetric Bento Hero (Image-Free) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-xl p-6 lg:p-8 border border-light-outline-variant/60 flex flex-col justify-between gap-6">
+              <div class="flex flex-col gap-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">All-in-One Filmmaking Platform</span>
+                  <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-body text-label-sm">Zero-Cost Open Library</span>
+                </div>
+                <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface tracking-tight">Study cinema craft in one dynamic studio.</h1>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">YouTube masterclasses, free Tamil &amp; English books, Kollywood &amp; Mollywood creator breakdowns, interactive 16-angle framing, 15 story beats, shot list editor, and live leads tracking.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" onclick="switchPage(&#39;library&#39;)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_circle</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Explore Study Library</span>
+                </button>
+                <button type="button" onclick="switchPage(&#39;creators&#39;)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">architecture</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Open Craft &amp; Beats Lab</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Rule of Six Live Breakdown Widget -->
+            <div class="lg:col-span-5 bg-light-inverse-surface text-light-inverse-on-surface rounded-xl p-6 flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-inverse-primary">Walter Murch Framework</span>
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md mt-0.5">The Rule of Six</h2>
+                </div>
+                <button type="button" onclick="switchPage(&#39;creators&#39;)" class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm cursor-pointer">Interactive →</button>
+              </div>
+              <div class="flex flex-col gap-2.5">
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-mono text-mono-sm"><span>1. Emotion</span><span class="tabular-nums text-light-inverse-primary">51%</span></div>
+                  <div class="w-full h-2 rounded-full bg-light-on-surface-variant/40"><div class="h-full rounded-full bg-light-inverse-primary" style="width: 51%"></div></div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-mono text-mono-sm"><span>2. Story</span><span class="tabular-nums">23%</span></div>
+                  <div class="w-full h-2 rounded-full bg-light-on-surface-variant/40"><div class="h-full rounded-full bg-accent" style="width: 23%"></div></div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-mono text-mono-sm"><span>3. Rhythm</span><span class="tabular-nums">10%</span></div>
+                  <div class="w-full h-2 rounded-full bg-light-on-surface-variant/40"><div class="h-full rounded-full bg-warning" style="width: 10%"></div></div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 pt-1 font-mono text-mono-sm text-light-inverse-on-surface/80">
+                  <div class="p-2 rounded-md bg-light-on-surface/40">Eye-Trace 7%</div>
+                  <div class="p-2 rounded-md bg-light-on-surface/40">2D Plane 5%</div>
+                  <div class="p-2 rounded-md bg-light-on-surface/40">3D Space 4%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day & Dark Studio Theme Settings Bar -->
+          <div class="bg-light-surface-container-lowest rounded-xl p-4 lg:p-5 border border-light-outline-variant/60 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-lg bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">contrast</span>
+              </span>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Studio Appearance · Day &amp; Dark Theme</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Switch between Day (Crisp Gallery) and Dark (Night Studio) modes across laptop &amp; mobile.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button type="button" id="desk-card-light" onclick="applyTheme(&#39;light&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border-2 border-light-primary bg-light-surface text-light-on-surface font-body text-label-md cursor-pointer transition-all">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">light_mode</span>
+                <span>Day Theme</span>
+              </button>
+              <button type="button" id="desk-card-dark" onclick="applyTheme(&#39;dark&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-light-outline-variant bg-dark-surface text-dark-on-surface font-body text-label-md cursor-pointer transition-all">
+                <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">dark_mode</span>
+                <span>Dark Theme</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Live KPI Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Videos &amp; Free Books</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">12</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tamil, English &amp; Subtitled</span>
+            </div>
+            <div class="bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Regional Masterclasses</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">8</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kollywood, Mollywood &amp; Global</span>
+            </div>
+            <div class="bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Active Shot List</span>
+              <span id="overview-shot-count" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">6</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">16 Camera Angles Ready</span>
+            </div>
+            <div class="bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Active Filmmaker Leads</span>
+              <span id="kpi-leads-count" data-design-text-token="headline-md" class="font-headline text-headline-md text-success tabular-nums">6</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">Live synced in Admin Sheet</span>
+            </div>
+          </div>
+
+          <!-- Videos & Direct Hyperlinks Right in the Dashboard -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <!-- Left 7 Cols: Dashboard Video Spotlight -->
+            <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-5 flex flex-col justify-between gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary">Featured Video Spotlight</span>
+                  <h2 id="dash-vid-title" data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">
+                    <a id="dash-vid-title-link" href="https://www.youtube.com/watch?v=pMqimrkzpKg" target="_blank" rel="noopener" class="hover:text-light-primary hover:underline">Vetrimaaran on Location Realism &amp; Non-Linear Editing</a>
+                  </h2>
+                </div>
+                <a id="dash-vid-link" href="https://www.youtube.com/watch?v=pMqimrkzpKg" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-sm shrink-0">
+                  <span>Watch on YouTube ↗</span>
+                </a>
+              </div>
+              <div class="aspect-video w-full rounded-lg overflow-hidden bg-light-inverse-surface text-light-inverse-on-surface border border-light-outline-variant/40 relative flex flex-col justify-between p-5 cinema-grid-bg">
+                <iframe id="dash-yt-iframe" hidden class="absolute inset-0 w-full h-full border-0 z-20" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Dashboard Featured Filmmaking Video"></iframe>
+                <div class="flex items-center justify-between gap-2 z-10">
+                  <span id="dash-vid-badge" class="px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-sm">YouTube Interview · Tamil</span>
+                  <span id="dash-vid-duration" class="font-mono text-mono-sm text-light-inverse-primary">42:15 · HD</span>
+                </div>
+                <div class="my-auto flex flex-col items-center text-center gap-2.5 z-10">
+                  <a id="dash-vid-play-link" href="https://www.youtube.com/watch?v=pMqimrkzpKg" target="_blank" rel="noopener" class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container flex items-center justify-center shadow-lg transition-transform duration-state-change hover:scale-105" aria-label="Watch featured video on YouTube">
+                    <span class="material-symbols-outlined text-[28px]" aria-hidden="true">play_arrow</span>
+                  </a>
+                  <p id="dash-vid-channel" class="font-mono text-mono-sm text-light-inverse-primary">THR Talks</p>
+                </div>
+                <div class="flex items-center justify-between gap-2 z-10 font-mono text-mono-sm text-light-inverse-on-surface/80">
+                  <span>Direct Public YouTube Link</span>
+                  <button type="button" onclick="launchDashEmbed()" class="underline hover:text-light-inverse-primary cursor-pointer">Load Inline Player</button>
+                </div>
+              </div>
+              <div id="dash-vid-pills" class="flex flex-wrap items-center gap-2"></div>
+            </div>
+
+            <!-- Right 5 Cols: Direct Video & Interview Hyperlinks -->
+            <div class="lg:col-span-5 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-5 flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Direct Video Hyperlinks</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Verified public YouTube interviews &amp; craft essays</p>
+                </div>
+                <button type="button" onclick="switchPage(&#39;videos&#39;)" class="font-body text-label-sm text-light-primary hover:underline cursor-pointer shrink-0">Full Theater →</button>
+              </div>
+              <ul id="dash-video-links-list" class="flex flex-col gap-2"></ul>
+            </div>
+          </div>
+
+          <!-- Interactive Workspace Modules Directory -->
+          <div class="flex flex-col gap-4">
+            <div class="flex items-end justify-between">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Unified Studio Modules</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Jump to any interactive tool or study hub inside this single-page platform.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <button type="button" onclick="switchPage(&#39;library&#39;)" class="bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 hover:border-light-primary transition-colors duration-state-change text-left flex flex-col justify-between gap-3 cursor-pointer h-full">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-light-primary">18 Items</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Videos, Books &amp; PDFs</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Filterable YouTube interviews, video essays, free Tamil &amp; English books, Boords PDF, and Save the Cat screenplay.</p>
+                </div>
+                <span class="font-body text-label-md text-light-primary">Open Study Library →</span>
+              </button>
+
+              <button type="button" onclick="switchPage(&#39;guides&#39;)" class="bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 hover:border-light-primary transition-colors duration-state-change text-left flex flex-col justify-between gap-3 cursor-pointer h-full">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">library_books</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-light-primary">8 Guides</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Filmmaking Guides</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Stage-by-stage field manuals, pre-shoot readiness checklist, and free software &amp; gear resources.</p>
+                </div>
+                <span class="font-body text-label-md text-light-primary">Open Guides Hub →</span>
+              </button>
+
+              <button type="button" onclick="switchPage(&#39;videos&#39;)" class="bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 hover:border-light-primary transition-colors duration-state-change text-left flex flex-col justify-between gap-3 cursor-pointer h-full">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_display</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-light-primary">10 Sources</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Video &amp; Interviews</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Curated YouTube director &amp; DOP interviews, video essay channels, and interactive craft spotlight.</p>
+                </div>
+                <span class="font-body text-label-md text-light-primary">Open Video Hub →</span>
+              </button>
+
+              <button type="button" onclick="switchPage(&#39;regional&#39;)" class="bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 hover:border-light-primary transition-colors duration-state-change text-left flex flex-col justify-between gap-3 cursor-pointer h-full">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">public</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-light-primary">8 Sessions</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Regional Cinema Hub</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kollywood (Tamil), Mollywood (Malayalam), Pan-India, Hollywood, and subtitled World Cinema interviews.</p>
+                </div>
+                <span class="font-body text-label-md text-light-primary">Open Regional Hub →</span>
+              </button>
+
+              <button type="button" onclick="switchPage(&#39;creators&#39;)" class="bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 hover:border-light-primary transition-colors duration-state-change text-left flex flex-col justify-between gap-3 cursor-pointer h-full">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">architecture</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-light-primary">Interactive</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Craft &amp; Beats Lab</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Interactive 16 Camera Angles simulator, Save the Cat 15 Story Beats explorer, and creator checklists.</p>
+                </div>
+                <span class="font-body text-label-md text-light-primary">Open Craft Lab →</span>
+              </button>
+
+              <button type="button" onclick="switchPage(&#39;storyboard&#39;)" class="bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 hover:border-light-primary transition-colors duration-state-change text-left flex flex-col justify-between gap-3 cursor-pointer h-full">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_carousel</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-light-primary">Live Editor</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Shot List Editor</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dynamic CSS cinema-frame cards, table view, and live shot inspector saved to your browser.</p>
+                </div>
+                <span class="font-body text-label-md text-light-primary">Open Shot List →</span>
+              </button>
+
+              <button type="button" onclick="switchPage(&#39;leads&#39;)" class="bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 hover:border-light-primary transition-colors duration-state-change text-left flex flex-col justify-between gap-3 cursor-pointer h-full">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between">
+                    <span class="w-9 h-9 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-light-primary">Live Sync</span>
+                  </div>
+                  <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Lead Capture Form</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Collect visitor name, phone number, email, and filmmaking need with instant Admin Sheet sync.</p>
+                </div>
+                <span class="font-body text-label-md text-light-primary">Open Lead Form →</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 2: DYNAMIC VIDEOS, FREE BOOKS & ATTACHED PDFs
+             ========================================================= -->
+        <section id="page-library" class="dashboard-page scroll-mt-20 pt-8 border-t border-light-outline-variant/60 flex flex-col gap-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Videos, Free Books &amp; Guides</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Filter by format or language, and mark items as studied to track your progress.</p>
+            </div>
+            <span id="library-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">12 resources</span>
+          </div>
+
+          <!-- Dynamic Filter Bar -->
+          <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 flex flex-col gap-3">
+            <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-format="all" onclick="setLibFilter(&#39;format&#39;, &#39;all&#39;, this)" class="lib-format-chip px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md cursor-pointer">All Formats</button>
+                <button type="button" data-format="youtube" onclick="setLibFilter(&#39;format&#39;, &#39;youtube&#39;, this)" class="lib-format-chip px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Video Sources</button>
+                <button type="button" data-format="interview" onclick="setLibFilter(&#39;format&#39;, &#39;interview&#39;, this)" class="lib-format-chip px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">YouTube Interviews</button>
+                <button type="button" data-format="guide" onclick="setLibFilter(&#39;format&#39;, &#39;guide&#39;, this)" class="lib-format-chip px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Guides</button>
+                <button type="button" data-format="book" onclick="setLibFilter(&#39;format&#39;, &#39;book&#39;, this)" class="lib-format-chip px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Free Books</button>
+                <button type="button" data-format="pdf" onclick="setLibFilter(&#39;format&#39;, &#39;pdf&#39;, this)" class="lib-format-chip px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Attached PDFs</button>
+              </div>
+              <div class="flex flex-wrap gap-2 items-center">
+                <select id="lib-lang-filter" onchange="renderLibrary()" aria-label="Filter by language" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <option value="all">All Languages</option>
+                  <option value="Tamil">Tamil</option>
+                  <option value="English">English</option>
+                  <option value="Subtitled">Subtitled World</option>
+                </select>
+                <input id="lib-search" type="search" oninput="renderLibrary()" placeholder="Search title, author, craft..." class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0 w-full sm:w-56">
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Resource Cards Grid -->
+          <div id="library-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 3: REGIONAL CINEMA MASTERCLASS HUB
+             ========================================================= -->
+        <section id="page-regional" class="dashboard-page scroll-mt-20 pt-8 border-t border-light-outline-variant/60 flex flex-col gap-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Regional Cinema Masterclass Hub</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Curated director &amp; technician breakdowns across Kollywood, Mollywood, Pan-India, Hollywood, and World Cinema.</p>
+            </div>
+            <span id="regional-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">8 masterclasses</span>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setRegionFilter(&#39;all&#39;, this)" class="reg-chip px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md cursor-pointer">All Sectors</button>
+            <button type="button" onclick="setRegionFilter(&#39;Kollywood&#39;, this)" class="reg-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Kollywood (Tamil)</button>
+            <button type="button" onclick="setRegionFilter(&#39;Mollywood&#39;, this)" class="reg-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Mollywood (Malayalam)</button>
+            <button type="button" onclick="setRegionFilter(&#39;Pan-India&#39;, this)" class="reg-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Pan-India</button>
+            <button type="button" onclick="setRegionFilter(&#39;Hollywood&#39;, this)" class="reg-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Hollywood</button>
+            <button type="button" onclick="setRegionFilter(&#39;World&#39;, this)" class="reg-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">World Cinema (Subtitled)</button>
+          </div>
+
+          <div id="regional-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 4: CRAFT & BEATS LAB (INTERACTIVE ANGLES + 15 BEATS)
+             ========================================================= -->
+        <section id="page-creators" class="dashboard-page scroll-mt-20 pt-8 border-t border-light-outline-variant/60 flex flex-col gap-8">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Craft &amp; Beats Interactive Lab</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Interactive simulators built from Boords 16 Camera Angles and Save the Cat 15 Story Beats—no static images required.</p>
+          </div>
+
+          <!-- Interactive 16 Camera Angles Framing Simulator -->
+          <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">16 Camera Angles Explorer</h2>
+                <a href="../../uploads/boords-camera-angles-7d9cbf.pdf" target="_blank" rel="noopener" class="font-mono text-mono-sm text-light-primary hover:underline">PDF →</a>
+              </div>
+              <div id="angles-btn-grid" class="grid grid-cols-2 gap-2"></div>
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-4">
+              <div id="angle-preview-box" class="aspect-video rounded-lg bg-light-inverse-surface text-light-inverse-on-surface p-6 flex flex-col justify-between relative overflow-hidden cinema-grid-bg">
+                <div class="flex items-center justify-between z-10">
+                  <span id="angle-badge" class="px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm">Wide Shot (WS)</span>
+                  <span id="angle-lens" class="font-mono text-mono-sm text-light-inverse-primary">24mm – 35mm</span>
+                </div>
+                <div class="my-auto flex items-center justify-center z-10">
+                  <div id="angle-frame-indicator" class="border-2 border-light-inverse-primary/80 rounded-md px-6 py-4 text-center transition-all duration-surface-enter">
+                    <p id="angle-frame-title" class="font-headline text-headline-md text-light-inverse-on-surface">Full Subject + Environment</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between z-10 font-body text-body-sm text-light-inverse-on-surface/80">
+                  <span id="angle-use">Use: Establish geography, blocking, and mood.</span>
+                  <span class="font-mono text-mono-sm">16:9 / 2.39:1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Save the Cat 15 Story Beats Stepper -->
+          <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-6 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Save the Cat — 15 Story Beats</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Click any beat to inspect its screenplay page target and narrative purpose.</p>
+              </div>
+              <a href="../../uploads/save-the-cat-screenplay-957200.pdf" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-body text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">Open Screenplay PDF →</a>
+            </div>
+            <div id="beats-pills" class="flex flex-wrap gap-2"></div>
+            <div class="bg-light-surface-container-low rounded-lg p-5 border border-light-outline-variant/60 flex flex-col gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 id="beat-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">1. Opening Image</h3>
+                <span id="beat-pages" class="px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm">Page 1</span>
+              </div>
+              <p id="beat-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">A visual snapshot of the protagonist&#39;s world before the journey begins—the &#39;before&#39; state that contrasts with the Final Image.</p>
+            </div>
+          </div>
+
+          <!-- Curated Video Sources, YouTube Interviews & Guides -->
+          <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-6 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Video Sources, YouTube Interviews &amp; Guides</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Direct craft channels, filmmaker Q&amp;As, and written field manuals for deeper study.</p>
+              </div>
+              <button type="button" onclick="switchPage(&#39;library&#39;)" class="px-3 py-1.5 rounded-md bg-light-secondary-container text-light-on-secondary-container font-body text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change cursor-pointer">Browse Full Library →</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-lg bg-light-surface-container-low p-4 border border-light-outline-variant/50 flex flex-col gap-2.5">
+                <div class="flex items-center gap-2 text-light-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_display</span>
+                  <span class="font-body text-label-md">Video Essay Sources</span>
+                </div>
+                <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                  <li><a href="https://www.youtube.com/@StudioBinder" target="_blank" rel="noopener" class="text-light-primary hover:underline">StudioBinder</a> — Shot lists, camera angles &amp; directing breakdowns</li>
+                  <li><a href="https://www.youtube.com/@everyframeapainting" target="_blank" rel="noopener" class="text-light-primary hover:underline">Every Frame a Painting</a> — Editing rhythm &amp; visual comedy</li>
+                  <li><a href="https://www.youtube.com/@FilmmakerIQ" target="_blank" rel="noopener" class="text-light-primary hover:underline">Filmmaker IQ</a> — Lenses, color science &amp; sound physics</li>
+                </ul>
+              </div>
+              <div class="rounded-lg bg-light-surface-container-low p-4 border border-light-outline-variant/50 flex flex-col gap-2.5">
+                <div class="flex items-center gap-2 text-light-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic</span>
+                  <span class="font-body text-label-md">YouTube Interviews</span>
+                </div>
+                <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                  <li><a href="https://www.youtube.com/watch?v=pMqimrkzpKg" target="_blank" rel="noopener" class="text-light-primary hover:underline">Vetrimaaran</a> — Realism, staging &amp; non-linear Tamil scripts</li>
+                  <li><a href="https://www.youtube.com/watch?v=CZ76u0WHXXI" target="_blank" rel="noopener" class="text-light-primary hover:underline">Roger Deakins</a> — Motivated lighting &amp; single-source setups</li>
+                  <li><a href="https://www.youtube.com/watch?v=4ZBE-BbD7T8" target="_blank" rel="noopener" class="text-light-primary hover:underline">Bong Joon-ho</a> — Storyboard-first directing &amp; tone shifts</li>
+                </ul>
+              </div>
+              <div class="rounded-lg bg-light-surface-container-low p-4 border border-light-outline-variant/50 flex flex-col gap-2.5">
+                <div class="flex items-center gap-2 text-light-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+                  <span class="font-body text-label-md">Filmmaking Guides</span>
+                </div>
+                <ul class="flex flex-col gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+                  <li><a href="https://nofilmschool.com/" target="_blank" rel="noopener" class="text-light-primary hover:underline">No Film School</a> — Indie production, gear &amp; festival guides</li>
+                  <li><a href="https://www.studiobinder.com/blog/types-of-camera-shots-angles-in-film/" target="_blank" rel="noopener" class="text-light-primary hover:underline">Camera Shots &amp; Angles Guide</a> — 16 essential shots &amp; framing rules</li>
+                  <li><a href="https://www.studiobinder.com/blog/save-the-cat-beat-sheet/" target="_blank" rel="noopener" class="text-light-primary hover:underline">Save the Cat! Guide</a> — 15-beat screenplay structure</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 5: SHOT LIST & STORYBOARD EDITOR (IMAGE-FREE)
+             ========================================================= -->
+        <section id="page-storyboard" class="dashboard-page scroll-mt-20 pt-8 border-t border-light-outline-variant/60 flex flex-col gap-6">
+          <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-6 flex flex-col gap-5">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Shot List &amp; Storyboard Editor</h1>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dynamic CSS cinema frames with live blocking, lens, and Rule of Six priority editing.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <select id="sb-scene-filter" onchange="renderSbShots()" aria-label="Filter by scene" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <option value="all">All Scenes</option>
+                  <option value="Scene 01">Scene 01 — Tea Shop Confrontation</option>
+                  <option value="Scene 02">Scene 02 — Rainy Alley Chase</option>
+                  <option value="Scene 03">Scene 03 — Rooftop Resolution</option>
+                </select>
+                <div class="inline-flex rounded-md bg-light-surface-container p-1 border border-light-outline-variant/60" role="group">
+                  <button type="button" id="sb-btn-grid" onclick="setSbViewMode(&#39;grid&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface shadow-sm cursor-pointer">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">grid_view</span>
+                    <span class="font-body text-label-sm">Frames</span>
+                  </button>
+                  <button type="button" id="sb-btn-table" onclick="setSbViewMode(&#39;table&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">table_rows</span>
+                    <span class="font-body text-label-sm">Table</span>
+                  </button>
+                </div>
+                <button type="button" onclick="createNewSbShot()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[17px]" aria-hidden="true">add</span>
+                  <span class="font-body text-label-md">Add Shot</span>
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-2 border-t border-light-outline-variant/50">
+              <div><span class="font-body text-label-sm text-light-on-surface-variant">Planned Shots</span><p id="sb-kpi-count" class="font-headline text-headline-md text-light-on-surface tabular-nums">6</p></div>
+              <div><span class="font-body text-label-sm text-light-on-surface-variant">Runtime</span><p id="sb-kpi-runtime" class="font-headline text-headline-md text-light-primary tabular-nums">32s</p></div>
+              <div><span class="font-body text-label-sm text-light-on-surface-variant">Aspect Ratio</span><p class="font-headline text-headline-md text-light-on-surface">2.39:1 Scope</p></div>
+              <div><span class="font-body text-label-sm text-light-on-surface-variant">Edit Focus</span><p class="font-headline text-headline-md text-success">Emotion (51%)</p></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8 flex flex-col gap-4">
+              <div id="sb-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+              <div id="sb-table-wrap" hidden class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 overflow-hidden">
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="bg-light-surface-container-low border-b border-light-outline-variant/60">
+                        <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">Shot</th>
+                        <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">Scene</th>
+                        <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">Angle &amp; Lens</th>
+                        <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">Movement</th>
+                        <th class="px-4 py-3 font-body text-label-sm text-light-on-surface-variant">Dur</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sb-table-body" class="divide-y divide-light-outline-variant/50"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-5 flex flex-col gap-4 lg:sticky lg:top-20">
+              <div class="flex items-center justify-between border-b border-light-outline-variant/50 pb-3">
+                <div>
+                  <span class="font-body text-label-sm text-light-primary">Live Shot Inspector</span>
+                  <h2 id="sb-editor-heading" class="font-body text-title-lg text-light-on-surface">Edit Shot 01A</h2>
+                </div>
+                <button type="button" onclick="deleteSelectedSbShot()" class="p-1.5 rounded-md text-light-error hover:bg-accent-container/60 cursor-pointer" title="Delete shot">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+              <form id="sb-editor-form" onsubmit="saveSbShotForm(event)" class="flex flex-col gap-3">
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="flex flex-col gap-1"><span class="font-body text-label-sm text-light-on-surface-variant">Shot #</span><input id="sb-edit-num" type="text" required class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-mono text-mono-sm"></label>
+                  <label class="flex flex-col gap-1"><span class="font-body text-label-sm text-light-on-surface-variant">Duration (s)</span><input id="sb-edit-dur" type="number" min="1" max="120" required class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-mono text-mono-sm tabular-nums"></label>
+                </div>
+                <label class="flex flex-col gap-1"><span class="font-body text-label-sm text-light-on-surface-variant">Scene</span>
+                  <select id="sb-edit-scene" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md">
+                    <option value="Scene 01">Scene 01 — Tea Shop Confrontation</option>
+                    <option value="Scene 02">Scene 02 — Rainy Alley Chase</option>
+                    <option value="Scene 03">Scene 03 — Rooftop Resolution</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1"><span class="font-body text-label-sm text-light-on-surface-variant">Camera Angle</span>
+                  <select id="sb-edit-angle" class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md">
+                    <option value="Wide Shot (WS)">Wide Shot (WS)</option>
+                    <option value="Close-Up (CU)">Close-Up (CU)</option>
+                    <option value="Over-the-Shoulder (OTS)">Over-the-Shoulder (OTS)</option>
+                    <option value="Low Angle">Low Angle</option>
+                    <option value="High Angle">High Angle</option>
+                    <option value="Dutch Angle">Dutch Angle</option>
+                    <option value="Medium Shot (MS)">Medium Shot (MS)</option>
+                  </select>
+                </label>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="flex flex-col gap-1"><span class="font-body text-label-sm text-light-on-surface-variant">Lens</span><input id="sb-edit-lens" type="text" required class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md"></label>
+                  <label class="flex flex-col gap-1"><span class="font-body text-label-sm text-light-on-surface-variant">Movement</span><input id="sb-edit-move" type="text" required class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md"></label>
+                </div>
+                <label class="flex flex-col gap-1"><span class="font-body text-label-sm text-light-on-surface-variant">Action &amp; Blocking</span><textarea id="sb-edit-action" rows="2" required class="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md"></textarea></label>
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-md cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                  <span>Save Shot</span>
+                </button>
+                <p id="sb-save-toast" hidden class="font-body text-body-sm text-success">Shot updated in your storyboard.</p>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 6: FILMMAKER LEAD CAPTURE FORM
+             ========================================================= -->
+        <section id="page-leads" class="dashboard-page scroll-mt-20 pt-8 border-t border-light-outline-variant/60 flex flex-col gap-6">
+          <div class="bg-light-surface-container-lowest rounded-xl p-6 lg:p-8 border border-light-outline-variant/60 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <span class="self-start px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">Filmmaker Study Intake</span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Request your custom study track.</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tell us your filmmaking focus and preferred language (Tamil, English, or Subtitled World Cinema). Your entry syncs straight to the Private Admin Leads Sheet.</p>
+              <div class="bg-light-surface-container-low rounded-lg p-4 border border-light-outline-variant/60 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Direct Studio Hotline</span>
+                  <a href="tel:+918056469933" class="font-mono text-mono-md text-light-primary tabular-nums hover:underline">+918056469933</a>
+                </div>
+              </div>
+            </div>
+
+            <form id="filmmaker-lead-form" class="lg:col-span-7 flex flex-col gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5"><span class="font-body text-label-md">Full Name</span><input id="lead-name" type="text" required placeholder="e.g. Karthik Raja" class="rounded-md bg-light-surface border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md focus:border-light-primary focus:ring-0"></label>
+                <label class="flex flex-col gap-1.5"><span class="font-body text-label-md">Phone Number</span><input id="lead-phone" type="tel" required placeholder="+91 98400 00000" class="rounded-md bg-light-surface border border-light-outline-variant px-3.5 py-2.5 font-mono text-mono-md tabular-nums focus:border-light-primary focus:ring-0"></label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5"><span class="font-body text-label-md">Email Address</span><input id="lead-email" type="email" required placeholder="filmmaker@studio.in" class="rounded-md bg-light-surface border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md focus:border-light-primary focus:ring-0"></label>
+                <label class="flex flex-col gap-1.5"><span class="font-body text-label-md">Kind of Filmmaking Need</span>
+                  <select id="lead-need" required class="rounded-md bg-light-surface border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md focus:border-light-primary focus:ring-0">
+                    <option value>Select filmmaking focus...</option>
+                    <option value="Directing &amp; Mise-en-Scene">Directing &amp; Mise-en-Scene</option>
+                    <option value="Cinematography &amp; Lighting">Cinematography &amp; Lighting</option>
+                    <option value="Screenwriting &amp; Beat Sheets">Screenwriting &amp; Beat Sheets</option>
+                    <option value="Film Editing &amp; Rhythm">Film Editing &amp; Rhythm</option>
+                    <option value="Sound Design &amp; Scoring">Sound Design &amp; Scoring</option>
+                    <option value="Complete Indie Filmmaking Track">Complete Indie Filmmaking Track</option>
+                  </select>
+                </label>
+              </div>
+              <label class="flex flex-col gap-1.5"><span class="font-body text-label-md">Language &amp; Project Notes</span><textarea id="lead-note" rows="2" placeholder="Tamil, English, or subtitled world cinema goals..." class="rounded-md bg-light-surface border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md focus:border-light-primary focus:ring-0"></textarea></label>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span class="font-body text-body-sm text-light-on-surface-variant">Saved locally &amp; synced to Admin Leads Sheet.</span>
+                <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-lg cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                  <span>Submit Filmmaker Lead</span>
+                </button>
+              </div>
+              <div id="lead-success" hidden class="rounded-md bg-success-container text-on-success-container px-4 py-3 flex items-center justify-between gap-3">
+                <span class="font-body text-body-md">Request received! Our studio mentor team will reach out shortly.</span>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 7: PRIVATE ADMIN LEADS SHEET (HIDDEN FROM FRONT DASHBOARD)
+             ========================================================= -->
+        <section id="page-admin" hidden class="dashboard-page scroll-mt-20 pt-8 border-t border-light-outline-variant/60 flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-body text-label-sm">Private Admin</span>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Filmmaker Leads Sheet</h1>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleAdminLock()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+                <span id="lock-btn-label">Unlock View</span>
+              </button>
+              <button type="button" onclick="openCsvModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                <span>Export CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="admin-lock-screen" class="bg-light-surface-container-lowest rounded-xl p-8 border border-light-outline-variant max-w-md mx-auto w-full flex flex-col items-center text-center gap-4">
+            <span class="w-12 h-12 rounded-full bg-accent-container text-on-accent-container inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">admin_panel_settings</span>
+            </span>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Private Admin Access</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Enter your 4-digit studio admin PIN to unlock the leads sheet.</p>
+            <form onsubmit="unlockAdmin(event)" class="w-full flex flex-col gap-3">
+              <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit PIN" class="w-full rounded-md bg-light-surface border border-light-outline-variant px-4 py-2.5 text-center font-mono text-mono-md tracking-widest focus:border-light-primary focus:ring-0">
+              <p id="pin-error" hidden class="font-body text-body-sm text-light-error">Incorrect PIN. Please try again.</p>
+              <button type="submit" class="w-full py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-lg cursor-pointer">Unlock Leads Sheet</button>
+            </form>
+          </div>
+
+          <div id="admin-workspace" hidden class="flex flex-col gap-4">
+            <div class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+              <input id="lead-search" type="search" placeholder="Search filmmaker name, phone, or email..." class="rounded-md bg-light-surface border border-light-outline-variant px-3.5 py-2 font-body text-body-md focus:border-light-primary focus:ring-0 flex-1">
+              <div class="flex flex-wrap items-center gap-3">
+                <select id="filter-need" aria-label="Filter by filmmaking need" class="rounded-md bg-light-surface border border-light-outline-variant px-3 py-2 font-body text-body-md">
+                  <option value="all">All Filmmaking Needs</option>
+                  <option value="Directing &amp; Mise-en-Scene">Directing &amp; Mise-en-Scene</option>
+                  <option value="Cinematography &amp; Lighting">Cinematography &amp; Lighting</option>
+                  <option value="Screenwriting &amp; Beat Sheets">Screenwriting &amp; Beat Sheets</option>
+                  <option value="Film Editing &amp; Rhythm">Film Editing &amp; Rhythm</option>
+                  <option value="Sound Design &amp; Scoring">Sound Design &amp; Scoring</option>
+                  <option value="Complete Indie Filmmaking Track">Complete Indie Filmmaking Track</option>
+                </select>
+                <select id="filter-status" aria-label="Filter by lead status" class="rounded-md bg-light-surface border border-light-outline-variant px-3 py-2 font-body text-body-md">
+                  <option value="all">All Statuses</option>
+                  <option value="New">New</option>
+                  <option value="Contacted">Contacted</option>
+                  <option value="Enrolled">Enrolled</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-light-surface-container-low border-b border-light-outline-variant/60">
+                    <tr>
+                      <th class="px-4 py-3.5 font-body text-label-md text-light-on-surface-variant">Filmmaker Name</th>
+                      <th class="px-4 py-3.5 font-body text-label-md text-light-on-surface-variant">Phone</th>
+                      <th class="px-4 py-3.5 font-body text-label-md text-light-on-surface-variant">Email</th>
+                      <th class="px-4 py-3.5 font-body text-label-md text-light-on-surface-variant">Need</th>
+                      <th class="px-4 py-3.5 font-body text-label-md text-light-on-surface-variant">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leads-tbody" class="divide-y divide-light-outline-variant/40"></tbody>
+                </table>
+              </div>
+              <p id="empty-leads" hidden class="text-center py-8 font-body text-body-md text-light-on-surface-variant">No filmmaker leads match the current filters.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 8: FILMMAKING GUIDES & RESOURCES
+             ========================================================= -->
+        <section id="page-guides" class="dashboard-page scroll-mt-20 pt-8 border-t border-light-outline-variant/60 flex flex-col gap-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Filmmaking Guides &amp; Resources</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Stage-by-stage production manuals, interactive pre-shoot checklist, and essential free filmmaker tools.</p>
+            </div>
+            <span id="guides-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">8 guides</span>
+          </div>
+
+          <!-- Production Stage Filter Chips -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setGuideStage(&#39;all&#39;, this)" class="guide-stage-chip px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md cursor-pointer">All Stages</button>
+            <button type="button" onclick="setGuideStage(&#39;Pre-Production&#39;, this)" class="guide-stage-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Pre-Production</button>
+            <button type="button" onclick="setGuideStage(&#39;Production&#39;, this)" class="guide-stage-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Production &amp; Camera</button>
+            <button type="button" onclick="setGuideStage(&#39;Post-Production&#39;, this)" class="guide-stage-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Post &amp; Sound</button>
+            <button type="button" onclick="setGuideStage(&#39;Distribution&#39;, this)" class="guide-stage-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Festivals &amp; Release</button>
+          </div>
+
+          <!-- Dynamic Guides Grid -->
+          <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+          <!-- Interactive Pre-Shoot Readiness Checklist + Free Tools Directory -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-6 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Pre-Shoot Readiness Checklist</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tap items to track your indie short or feature prep.</p>
+                </div>
+                <span id="shoot-ready-pct" class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-mono text-mono-sm tabular-nums">0% Ready</span>
+              </div>
+              <div id="shoot-checklist" class="flex flex-col gap-2"></div>
+            </div>
+
+            <div class="lg:col-span-6 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-6 flex flex-col gap-4">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-body text-title-lg text-light-on-surface">Essential Free Software &amp; Gear Tools</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Zero-cost industry tools for writing, storyboarding, sound, and grading.</p>
+              </div>
+              <div class="flex flex-col gap-2.5">
+                <a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener" class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 hover:border-light-primary flex items-center justify-between gap-3 transition-colors duration-state-change">
+                  <div>
+                    <div class="font-body text-label-md text-light-on-surface">DaVinci Resolve (Free)</div>
+                    <div class="font-body text-body-sm text-light-on-surface-variant">Full NLE editing, Fairlight audio, and node-based color grading.</div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-primary shrink-0">Open →</span>
+                </a>
+                <a href="https://www.writersolo.com/" target="_blank" rel="noopener" class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 hover:border-light-primary flex items-center justify-between gap-3 transition-colors duration-state-change">
+                  <div>
+                    <div class="font-body text-label-md text-light-on-surface">WriterSolo (Free Screenwriting)</div>
+                    <div class="font-body text-body-sm text-light-on-surface-variant">Offline-capable industry-standard screenplay formatting &amp; PDF export.</div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-primary shrink-0">Open →</span>
+                </a>
+                <a href="https://www.audacityteam.org/" target="_blank" rel="noopener" class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 hover:border-light-primary flex items-center justify-between gap-3 transition-colors duration-state-change">
+                  <div>
+                    <div class="font-body text-label-md text-light-on-surface">Audacity &amp; Freesound.org</div>
+                    <div class="font-body text-body-sm text-light-on-surface-variant">Clean dialogue noise reduction and Creative Commons foley effects.</div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-primary shrink-0">Open →</span>
+                </a>
+                <a href="https://nofilmschool.com/" target="_blank" rel="noopener" class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 hover:border-light-primary flex items-center justify-between gap-3 transition-colors duration-state-change">
+                  <div>
+                    <div class="font-body text-label-md text-light-on-surface">No Film School Open Hub</div>
+                    <div class="font-body text-body-sm text-light-on-surface-variant">Free festival strategy, gear guides, and indie distribution playbooks.</div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-primary shrink-0">Open →</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 9: VIDEO SOURCES & YOUTUBE INTERVIEWS
+             ========================================================= -->
+        <section id="page-videos" class="dashboard-page scroll-mt-20 pt-8 border-t border-light-outline-variant/60 flex flex-col gap-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">YouTube Interview Player &amp; Video Sources</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Stream director &amp; DOP interviews, jump by craft chapters, and save timestamped study notes.</p>
+            </div>
+            <span id="videos-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">10 sources</span>
+          </div>
+
+          <!-- Interactive Theater Player + Queue -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Left 8 Cols: 16:9 Player Stage + Chapters + Notes -->
+            <div class="lg:col-span-8 flex flex-col gap-4">
+              <div class="bg-light-inverse-surface text-light-inverse-on-surface rounded-xl overflow-hidden border border-light-outline-variant/40">
+                <div class="aspect-video relative flex flex-col justify-between p-6 cinema-grid-bg">
+                  <iframe id="yt-player-iframe" hidden class="absolute inset-0 w-full h-full border-0 z-20" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="YouTube Interview Player"></iframe>
+                  <div class="flex items-center justify-between gap-2 z-10">
+                    <span id="spot-badge" class="px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-sm">YouTube Interview · Tamil</span>
+                    <span id="spot-duration" class="font-mono text-mono-sm text-light-inverse-primary">42:15 · HD</span>
+                  </div>
+                  <div class="my-auto flex flex-col items-center text-center gap-3 z-10 max-w-xl mx-auto">
+                    <button type="button" onclick="launchEmbedPlayer()" class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container flex items-center justify-center shadow-lg transition-transform duration-state-change hover:scale-105 cursor-pointer" aria-label="Play interview in theater">
+                      <span class="material-symbols-outlined text-[32px]" aria-hidden="true">play_arrow</span>
+                    </button>
+                    <h2 id="spot-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-inverse-on-surface">Vetrimaaran on Location Realism &amp; Non-Linear Editing</h2>
+                    <p id="spot-channel" class="font-mono text-mono-sm text-light-inverse-primary">Director Roundtable</p>
+                  </div>
+                  <div class="flex items-center justify-between gap-3 z-10 text-light-inverse-on-surface/80 font-mono text-mono-sm">
+                    <span id="spot-active-chapter">Chapter 01 · 00:00 Street Blocking</span>
+                    <span>16:9 Theater</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Player Controls, Chapters & Study Notes -->
+              <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-5 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <p id="spot-notes" class="font-body text-body-md text-light-on-surface-variant flex-1">Deep dive into shooting on real Chennai streets, building ensemble tension, and discovering structure in the edit room.</p>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="launchEmbedPlayer()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-md cursor-pointer">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">smart_display</span>
+                      <span>Embed Player</span>
+                    </button>
+                    <a id="spot-link" href="https://www.youtube.com/watch?v=pMqimrkzpKg" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container font-body text-label-md">
+                      <span>YouTube ↗</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Timestamped Chapters -->
+                <div class="flex flex-col gap-2">
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Craft Chapters</span>
+                  <div id="spot-chapters" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Timestamped Study Notes Pad -->
+                <div class="flex flex-col gap-2 pt-2 border-t border-light-outline-variant/40">
+                  <div class="flex items-center justify-between">
+                    <label for="interview-notes-pad" class="font-body text-label-md text-light-on-surface">My Study Notes for This Interview</label>
+                    <span id="notes-saved-badge" class="font-mono text-mono-sm text-success">Synced locally</span>
+                  </div>
+                  <textarea id="interview-notes-pad" rows="2" oninput="saveInterviewNote()" placeholder="Jot down lighting ratios, blocking ideas, or timestamps..." class="w-full rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 4 Cols: Up Next Interview Queue -->
+            <div class="lg:col-span-4 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between px-1">
+                <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Interview Queue</h3>
+                <span class="font-mono text-mono-sm text-light-primary">Click to Play</span>
+              </div>
+              <div id="video-queue" class="flex flex-col gap-2 max-h-[540px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between pt-2">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="setVideoType(&#39;all&#39;, this)" class="vid-type-chip px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md cursor-pointer">All Sources</button>
+              <button type="button" onclick="setVideoType(&#39;interview&#39;, this)" class="vid-type-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">YouTube Interviews</button>
+              <button type="button" onclick="setVideoType(&#39;channel&#39;, this)" class="vid-type-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Video Essay Channels</button>
+              <button type="button" onclick="setVideoType(&#39;breakdown&#39;, this)" class="vid-type-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Scene Breakdowns</button>
+            </div>
+            <select id="vid-lang-filter" onchange="renderVideos()" aria-label="Filter videos by language" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+              <option value="all">All Languages</option>
+              <option value="Tamil">Tamil</option>
+              <option value="Malayalam">Malayalam</option>
+              <option value="English">English</option>
+              <option value="Subtitled">Subtitled World</option>
+            </select>
+          </div>
+
+          <!-- Dynamic Video Sources Grid -->
+          <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 10: TIPS & QUICK RESOURCES HUB
+             ========================================================= -->
+        <section id="page-tips" class="dashboard-page scroll-mt-20 pt-8 border-t border-light-outline-variant/60 flex flex-col gap-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Tips &amp; Quick Resources Hub</h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Actionable on-set rules, pre-production checklists, free software, and direct open-access handbooks.</p>
+            </div>
+            <span id="tips-hub-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">8 quick tips · 6 free tools</span>
+          </div>
+
+          <!-- Quick Free Tools & Instant PDF Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a href="../../uploads/boords-camera-angles-7d9cbf.pdf" target="_blank" rel="noopener" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 hover:border-light-primary transition-colors flex items-start gap-3">
+              <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">picture_as_pdf</span>
+              <div class="min-w-0">
+                <div class="font-body text-title-md text-light-on-surface">16 Camera Angles PDF</div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Instant visual framing &amp; lens reference sheet.</p>
+              </div>
+            </a>
+            <a href="../../uploads/save-the-cat-screenplay-957200.pdf" target="_blank" rel="noopener" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 hover:border-light-primary transition-colors flex items-start gap-3">
+              <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">auto_stories</span>
+              <div class="min-w-0">
+                <div class="font-body text-title-md text-light-on-surface">15-Beat Story Sheet PDF</div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Open-access screenplay structure breakdown.</p>
+              </div>
+            </a>
+            <a href="https://medialab.aftrs.edu.au/wp-content/uploads/2021/07/AFTRS16_Filmmaking.pdf" target="_blank" rel="noopener" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 hover:border-light-primary transition-colors flex items-start gap-3">
+              <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">menu_book</span>
+              <div class="min-w-0">
+                <div class="font-body text-title-md text-light-on-surface">AFTRS Craft Handbook</div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Free directing, camera &amp; sound field PDF.</p>
+              </div>
+            </a>
+            <a href="https://www.writersolo.com/" target="_blank" rel="noopener" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 hover:border-light-primary transition-colors flex items-start gap-3">
+              <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">edit_document</span>
+              <div class="min-w-0">
+                <div class="font-body text-title-md text-light-on-surface">WriterSolo Screenwriter</div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">100% free offline/online script formatter.</p>
+              </div>
+            </a>
+            <a href="https://www.blackmagicdesign.com/products/davinciresolve" target="_blank" rel="noopener" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 hover:border-light-primary transition-colors flex items-start gap-3">
+              <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">movie_edit</span>
+              <div class="min-w-0">
+                <div class="font-body text-title-md text-light-on-surface">DaVinci Resolve Free</div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Pro editing, color grading &amp; Fairlight audio.</p>
+              </div>
+            </a>
+            <a href="https://www.studiobinder.com/blog/what-is-a-call-sheet/" target="_blank" rel="noopener" class="bg-light-surface-container-lowest rounded-lg p-4 border border-light-outline-variant/60 hover:border-light-primary transition-colors flex items-start gap-3">
+              <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">fact_check</span>
+              <div class="min-w-0">
+                <div class="font-body text-title-md text-light-on-surface">Call Sheet &amp; Prep Guide</div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Free shoot-day scheduling &amp; crew template guide.</p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Stage Filter Chips -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setTipsStage(&#39;all&#39;, this)" class="tips-stage-chip px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md cursor-pointer">All Tips</button>
+            <button type="button" onclick="setTipsStage(&#39;pre&#39;, this)" class="tips-stage-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Pre-Production</button>
+            <button type="button" onclick="setTipsStage(&#39;onset&#39;, this)" class="tips-stage-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">On-Set &amp; Lighting</button>
+            <button type="button" onclick="setTipsStage(&#39;post&#39;, this)" class="tips-stage-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer">Editing &amp; Sound</button>
+          </div>
+
+          <!-- Dynamic Quick Tips Grid -->
+          <div id="tips-hub-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </section>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="bg-light-surface border-t border-light-outline-variant/60 px-6 py-5">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="font-headline text-title-lg text-light-on-surface">Into the Frames</span>
+            <span class="text-light-on-surface-variant font-body text-body-sm">• Dynamic Single-Page Filmmaking Studio (Tamil, English &amp; Subtitled)</span>
+          </div>
+          <a href="tel:+918056469933" class="font-mono text-mono-sm text-light-primary tabular-nums hover:underline">+918056469933</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- CSV Export Modal -->
+  <div id="csv-modal" hidden class="fixed inset-0 z-50 bg-light-inverse-surface/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="csv-modal-title">
+    <div class="bg-light-surface-container-lowest rounded-xl max-w-2xl w-full p-6 border border-light-outline-variant flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-4">
+        <h3 id="csv-modal-title" class="font-headline text-headline-md text-light-on-surface">Leads Sheet CSV Export</h3>
+        <button type="button" onclick="closeCsvModal()" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <textarea id="csv-output" rows="8" readonly class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant p-3 font-mono text-mono-sm text-light-on-surface"></textarea>
+      <div class="flex items-center justify-end gap-3">
+        <button type="button" onclick="copyCsv()" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-body text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+          <span id="copy-csv-label">Copy CSV</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var pageTitles = {
+      overview: 'Studio Overview',
+      library: 'Videos, Free Books & Guides',
+      guides: 'Filmmaking Guides & Resources',
+      videos: 'Video Sources & YouTube Interviews',
+      tips: 'Tips & Quick Resources Hub',
+      regional: 'Regional Cinema Masterclass Hub',
+      creators: 'Craft & Beats Interactive Lab',
+      storyboard: 'Shot List & Storyboard Editor',
+      leads: 'Filmmaker Lead Capture Form',
+      admin: 'Private Admin Leads Sheet'
+    };
+
+    function setActiveNav(pageId) {
+      document.querySelectorAll('.nav-page-btn').forEach(function (btn) {
+        var isActive = btn.getAttribute('data-nav-page') === pageId;
+        btn.className = isActive
+          ? 'nav-page-btn inline-flex items-center justify-between gap-2.5 px-3 py-2 rounded-md bg-light-secondary-container text-light-on-secondary-container shrink-0 cursor-pointer text-left'
+          : 'nav-page-btn inline-flex items-center justify-between gap-2.5 px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change shrink-0 cursor-pointer text-left';
+      });
+      var bc = document.getElementById('active-page-breadcrumb');
+      if (bc) bc.textContent = pageTitles[pageId] || 'Studio Overview';
+    }
+
+    function switchPage(pageId) {
+      setActiveNav(pageId);
+      var target = document.getElementById('page-' + pageId);
+      if (target) {
+        try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { target.scrollIntoView(); }
+      }
+    }
+
+    if ('IntersectionObserver' in window) {
+      var sectionObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var id = entry.target.id.replace('page-', '');
+            setActiveNav(id);
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+      document.querySelectorAll('.dashboard-page').forEach(function (sec) {
+        sectionObserver.observe(sec);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // =========================================================
+    // 1. DYNAMIC LIBRARY + STUDY PROGRESS TRACKER
+    // =========================================================
+    var RESOURCES = [
+      { id: 'res-1', format: 'youtube', lang: 'Tamil', craft: 'Directing', title: 'Mise-en-Scene & Staging in Tamil Cinema', author: 'Into the Frames Studio', desc: 'Blocking actors, depth staging, and visual storytelling in contemporary Kollywood.', url: 'https://www.youtube.com/watch?v=LWXeO6XKgM0' },
+      { id: 'res-2', format: 'youtube', lang: 'English', craft: 'Cinematography', title: 'Ultimate Guide to Camera Angles & Blocking', author: 'StudioBinder', desc: 'Shaping window light, camera height, and motivated framing for indie shorts.', url: 'https://www.youtube.com/watch?v=wLfZL9PZI9k' },
+      { id: 'res-3', format: 'youtube', lang: 'Subtitled', craft: 'Editing', title: 'Kurosawa: Composing Movement & Cut Rhythm', author: 'Every Frame a Painting', desc: 'Subtitled breakdown of movement inside the frame and invisible match cuts.', url: 'https://www.youtube.com/watch?v=jGc-K7giqKM' },
+      { id: 'res-4', format: 'youtube', lang: 'English', craft: 'Sound', title: 'Science of Sound & Location Foley Craft', author: 'Filmmaker IQ', desc: 'Dialogue clarity, room tone, and atmospheric layering for outdoor shoots.', url: 'https://www.youtube.com/watch?v=ZbUTyMC8_X8' },
+      { id: 'res-5', format: 'book', lang: 'Tamil', craft: 'Screenwriting', title: 'Vaanga Cinemavaip Patri Pesalam (Tamil)', author: 'K. Bhagyaraj · Internet Archive', desc: 'Free-to-read Tamil screenplay & filmmaking craft book on story structure and scene writing.', url: 'https://archive.org/details/20241119_20241119_1419' },
+      { id: 'res-6', format: 'book', lang: 'English', craft: 'Editing', title: 'Rule of Six & In the Blink of an Eye Guide', author: 'Walter Murch · StudioBinder Open Guide', desc: 'Complete open-access breakdown covering emotional cutting, rhythm, and the Rule of Six.', url: 'https://www.studiobinder.com/blog/walter-murch-rule-of-six/' },
+      { id: 'res-7', format: 'book', lang: 'English', craft: 'Directing', title: 'AFTRS Filmmaking Craft Handbook (PDF)', author: 'AFTRS Media Lab · Open PDF', desc: 'Free direct-download filmmaking manual covering blocking, framing, camera movement, and the 180-degree rule.', url: 'https://medialab.aftrs.edu.au/wp-content/uploads/2021/07/AFTRS16_Filmmaking.pdf' },
+      { id: 'res-8', format: 'book', lang: 'English', craft: 'Screenwriting', title: 'Internet Movie Script Database (IMSDb)', author: 'Free Public Script Archive', desc: 'Read and study full feature film screenplays online for free in HTML format.', url: 'https://imsdb.com/all-scripts.html' },
+      { id: 'res-9', format: 'pdf', lang: 'English', craft: 'Cinematography', title: 'Boords Visual Guide to 16 Camera Angles', author: 'Uploaded Studio PDF', desc: 'Complete 16-angle visual reference for shot lists and storyboarding.', url: '../../uploads/boords-camera-angles-7d9cbf.pdf' },
+      { id: 'res-10', format: 'pdf', lang: 'English', craft: 'Screenwriting', title: 'Save the Cat! Complete Screenplay Guide', author: 'Blake Snyder (Uploaded PDF)', desc: '209-page screenplay beat sheet and story structure workbook.', url: '../../uploads/save-the-cat-screenplay-957200.pdf' },
+      { id: 'res-11', format: 'youtube', lang: 'English', craft: 'Cinematography', title: 'Properties of Camera Lenses & Focal Character', author: 'Filmmaker IQ', desc: 'Comparing focal lengths, flares, and aspect ratios for indie films.', url: 'https://www.youtube.com/watch?v=CGGUXAMliqM' },
+      { id: 'res-12', format: 'youtube', lang: 'Subtitled', craft: 'Directing', title: 'Mollywood Realism: Kumbalangi Nights Staging', author: 'Malayalam New Wave Study', desc: 'Subtitled analysis of organic ensemble staging and location sound.', url: 'https://www.youtube.com/watch?v=jCtM2LDThzQ' },
+      { id: 'res-13', format: 'interview', lang: 'Tamil', craft: 'Directing', title: 'Vetrimaaran on Location Realism & Non-Linear Editing', author: 'THR Talks', desc: 'In-depth Tamil & English Q&A on writing rooted characters and shooting on real streets.', url: 'https://www.youtube.com/watch?v=pMqimrkzpKg' },
+      { id: 'res-14', format: 'interview', lang: 'English', craft: 'Cinematography', title: 'Roger Deakins: Motivated Lighting & Iconic Films', author: 'GQ / Team Deakins', desc: 'Master cinematographer explains why story subtext dictates every lamp and lens choice.', url: 'https://www.youtube.com/watch?v=CZ76u0WHXXI' },
+      { id: 'res-15', format: 'interview', lang: 'Subtitled', craft: 'Directing', title: 'Bong Joon-ho: Storyboard-First Directing & Parasite', author: 'Vanity Fair / Criterion', desc: 'Subtitled conversation on drawing every frame in pre-production and editing in-camera.', url: 'https://www.youtube.com/watch?v=4ZBE-BbD7T8' },
+      { id: 'res-16', format: 'interview', lang: 'English', craft: 'Editing', title: 'Walter Murch on the Rule of Six & Emotional Cuts', author: 'Film Editing Masterclass', desc: 'Why emotion (51%) outweighs 3D continuity when deciding where to cut a scene.', url: 'https://www.youtube.com/watch?v=s49Al2CMfTI' },
+      { id: 'res-17', format: 'guide', lang: 'English', craft: 'Directing', title: 'No Film School: Indie Short Production & Gear Guide', author: 'No Film School', desc: 'Step-by-step field manual covering pre-production, call sheets, lighting, and festivals.', url: 'https://nofilmschool.com/' },
+      { id: 'res-18', format: 'guide', lang: 'English', craft: 'Screenwriting', title: 'Save the Cat! 15-Beat Story Structure Guide', author: 'StudioBinder Guide', desc: 'Scene-by-scene breakdown of page targets, turning points, and character arcs.', url: 'https://www.studiobinder.com/blog/save-the-cat-beat-sheet/' }
+    ];
+
+    var studiedIds = (function () {
+      try { return JSON.parse(localStorage.getItem('itf_studied_ids') || '[]'); } catch (e) { return []; }
+    })();
+    var libFormat = 'all';
+
+    function setLibFilter(type, val, btn) {
+      libFormat = val;
+      document.querySelectorAll('.lib-format-chip').forEach(function (b) {
+        b.className = b === btn
+          ? 'lib-format-chip px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md cursor-pointer'
+          : 'lib-format-chip px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer';
+      });
+      renderLibrary();
+    }
+
+    function toggleStudied(id) {
+      var idx = studiedIds.indexOf(id);
+      if (idx === -1) studiedIds.push(id); else studiedIds.splice(idx, 1);
+      try { localStorage.setItem('itf_studied_ids', JSON.stringify(studiedIds)); } catch (e) {}
+      updateProgressUI();
+      renderLibrary();
+    }
+
+    function updateProgressUI() {
+      var pct = Math.round((studiedIds.length / RESOURCES.length) * 100);
+      document.getElementById('sidebar-progress-pct').textContent = pct + '%';
+      document.getElementById('sidebar-progress-bar').style.width = pct + '%';
+      document.getElementById('sidebar-progress-sub').textContent = studiedIds.length + ' of ' + RESOURCES.length + ' modules studied';
+    }
+
+    function renderLibrary() {
+      var lang = document.getElementById('lib-lang-filter').value;
+      var q = (document.getElementById('lib-search').value || '').trim().toLowerCase();
+      var items = RESOURCES.filter(function (r) {
+        return (libFormat === 'all' || r.format === libFormat) &&
+               (lang === 'all' || r.lang === lang) &&
+               (!q || (r.title + ' ' + r.author + ' ' + r.craft + ' ' + r.desc).toLowerCase().indexOf(q) !== -1);
+      });
+      var badgeMap = { youtube: 'Video Source', interview: 'YouTube Interview', guide: 'Guide', book: 'Free Book', pdf: 'Attached PDF' };
+      document.getElementById('library-count').textContent = items.length + ' resources';
+      document.getElementById('library-grid').innerHTML = items.map(function (r) {
+        var done = studiedIds.indexOf(r.id) !== -1;
+        var badge = badgeMap[r.format] || 'Resource';
+        return '<article class="bg-light-surface-container-lowest rounded-lg p-5 border ' + (done ? 'border-success/60' : 'border-light-outline-variant/60') + ' flex flex-col justify-between gap-4">' +
+          '<div class="flex flex-col gap-2.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">' + badge + ' · ' + r.lang + '</span>' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant">' + r.craft + '</span>' +
+            '</div>' +
+            '<h3 class="font-body text-title-lg text-light-on-surface">' + escapeHtml(r.title) + '</h3>' +
+            '<p class="font-mono text-mono-sm text-light-primary">' + escapeHtml(r.author) + '</p>' +
+            '<p class="font-body text-body-sm text-light-on-surface-variant">' + escapeHtml(r.desc) + '</p>' +
+          '</div>' +
+          '<div class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant/40">' +
+            '<button type="button" onclick="toggleStudied(\'' + r.id + '\')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md ' + (done ? 'bg-success-container text-on-success-container' : 'bg-light-surface-container text-light-on-surface') + ' font-body text-label-sm cursor-pointer">' +
+              '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">' + (done ? 'check_circle' : 'radio_button_unchecked') + '</span>' +
+              '<span>' + (done ? 'Studied' : 'Mark Studied') + '</span>' +
+            '</button>' +
+            '<a href="' + r.url + '" target="_blank" rel="noopener" class="font-body text-label-md text-light-primary hover:underline">Open →</a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    // =========================================================
+    // 2. REGIONAL CINEMA HUB
+    // =========================================================
+    var REGIONAL = [
+      { region: 'Kollywood', lang: 'Tamil', title: 'Vetrimaaran & Thiagarajan Kumararaja: Staging & Non-Linearity', desc: 'Breaking down raw location realism, layered Tamil dialogue, and rhythmic editing.', videoUrl: 'https://www.youtube.com/watch?v=LWXeO6XKgM0', interviewUrl: 'https://www.youtube.com/watch?v=pMqimrkzpKg', guideUrl: 'https://www.studiobinder.com/blog/mise-en-scene/' },
+      { region: 'Kollywood', lang: 'Tamil', title: 'P.C. Sreeram & Nirav Shah: Low-Key Lighting Craft', desc: 'Using practical sodium lamps, shadow contrast, and skin-tone exposure in Chennai nights.', videoUrl: 'https://www.youtube.com/watch?v=CGGUXAMliqM', interviewUrl: 'https://www.youtube.com/watch?v=7OX6rA1Q_WE', guideUrl: 'https://www.studiobinder.com/blog/what-is-low-key-lighting-definition/' },
+      { region: 'Mollywood', lang: 'Malayalam (Subtitled)', title: 'Dileesh Pothan & Lijo Jose Pellissery: Ensemble Blocking', desc: 'Single-take choreography, natural overlapping dialogue, and immersive sync sound.', videoUrl: 'https://www.youtube.com/watch?v=jCtM2LDThzQ', interviewUrl: 'https://www.youtube.com/watch?v=aI72QLEzY9A', guideUrl: 'https://www.studiobinder.com/blog/blocking-and-staging-scenes/' },
+      { region: 'Mollywood', lang: 'Malayalam (Subtitled)', title: 'Shyju Khalid & Lijo Jose: Handheld Intimacy & Natural Frames', desc: 'Keeping camera movement invisible while staying emotionally close to characters.', videoUrl: 'https://www.youtube.com/watch?v=RAQOeRPxqCw', interviewUrl: 'https://www.youtube.com/watch?v=uUI0uwyqv4s', guideUrl: 'https://www.studiobinder.com/blog/types-of-camera-shots-angles-in-film/' },
+      { region: 'Pan-India', lang: 'Hindi / Telugu', title: 'S.S. Rajamouli & Vikramaditya Motwane: Scale & Storyboard', desc: 'Pre-visualizing action beats and emotional payoffs before stepping on set.', videoUrl: 'https://www.youtube.com/watch?v=AyML8xuKfoc', interviewUrl: 'https://www.youtube.com/watch?v=wLfZL9PZI9k', guideUrl: '../../uploads/boords-camera-angles-7d9cbf.pdf' },
+      { region: 'Hollywood', lang: 'English', title: 'Roger Deakins & Denis Villeneuve: Motivation Over Decoration', desc: 'Why every light source and camera move must serve story subtext.', videoUrl: 'https://www.youtube.com/watch?v=wLfZL9PZI9k', interviewUrl: 'https://www.youtube.com/watch?v=CZ76u0WHXXI', guideUrl: 'https://nofilmschool.com/' },
+      { region: 'World', lang: 'Korean / Subtitled', title: 'Bong Joon-ho: Storyboard-First Directing', desc: 'Editing in-camera by shooting only the exact frames drawn in pre-production.', videoUrl: 'https://www.youtube.com/watch?v=jGc-K7giqKM', interviewUrl: 'https://www.youtube.com/watch?v=4ZBE-BbD7T8', guideUrl: '../../uploads/save-the-cat-screenplay-957200.pdf' },
+      { region: 'World', lang: 'Iranian / Subtitled', title: 'Asghar Farhadi & Walter Murch: Moral Tension & Rhythm', desc: 'Building thriller-level suspense out of everyday family conversations and emotional cuts.', videoUrl: 'https://www.youtube.com/watch?v=jGc-K7giqKM', interviewUrl: 'https://www.youtube.com/watch?v=s49Al2CMfTI', guideUrl: 'https://www.studiobinder.com/blog/save-the-cat-beat-sheet/' }
+    ];
+    var activeRegion = 'all';
+
+    function setRegionFilter(reg, btn) {
+      activeRegion = reg;
+      document.querySelectorAll('.reg-chip').forEach(function (b) {
+        b.className = b === btn
+          ? 'reg-chip px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md cursor-pointer'
+          : 'reg-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer';
+      });
+      renderRegional();
+    }
+
+    function renderRegional() {
+      var list = activeRegion === 'all' ? REGIONAL : REGIONAL.filter(function (x) { return x.region === activeRegion; });
+      document.getElementById('regional-count').textContent = list.length + ' masterclasses';
+      document.getElementById('regional-grid').innerHTML = list.map(function (item) {
+        return '<article class="bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 flex flex-col justify-between gap-4">' +
+          '<div class="flex flex-col gap-3">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">' + item.region + '</span>' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant">' + item.lang + '</span>' +
+            '</div>' +
+            '<h3 class="font-body text-title-lg text-light-on-surface">' + escapeHtml(item.title) + '</h3>' +
+            '<p class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(item.desc) + '</p>' +
+          '</div>' +
+          '<div class="flex flex-wrap items-center gap-3 pt-3 border-t border-light-outline-variant/40 font-body text-label-sm">' +
+            '<a href="' + item.videoUrl + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-light-primary hover:underline"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">smart_display</span><span>Video Source</span></a>' +
+            '<a href="' + item.interviewUrl + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-light-primary hover:underline"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">mic</span><span>YouTube Interview</span></a>' +
+            '<a href="' + item.guideUrl + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-light-primary hover:underline"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">menu_book</span><span>Study Guide</span></a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    // =========================================================
+    // 3. CRAFT & BEATS INTERACTIVE LAB (16 ANGLES + 15 BEATS)
+    // =========================================================
+    var ANGLES = [
+      { name: 'Wide Shot (WS)', lens: '24mm – 35mm', frame: 'Full Subject + Environment', use: 'Establish geography, blocking, and mood.' },
+      { name: 'Extreme Wide (EWS)', lens: '14mm – 21mm', frame: 'Vast Landscape / Scale', use: 'Show isolation or epic world scale.' },
+      { name: 'Medium Shot (MS)', lens: '35mm – 50mm', frame: 'Waist-Up Framing', use: 'Standard dialogue and body language.' },
+      { name: 'Close-Up (CU)', lens: '85mm – 105mm', frame: 'Face & Eyes', use: 'Capture intimate emotion and realization.' },
+      { name: 'Over-the-Shoulder (OTS)', lens: '50mm – 85mm', frame: 'Foreground Shoulder + Subject', use: 'Connect two characters in conversation.' },
+      { name: 'Low Angle', lens: '24mm – 35mm', frame: 'Looking Upward', use: 'Make the character feel powerful or imposing.' },
+      { name: 'High Angle', lens: '28mm – 50mm', frame: 'Looking Downward', use: 'Convey vulnerability or entrapment.' },
+      { name: 'Dutch Angle', lens: '28mm – 35mm', frame: 'Tilted Horizon (15°)', use: 'Signal psychological tension or disorientation.' }
+    ];
+
+    var BEATS = [
+      { n: '1. Opening Image', p: 'Page 1', d: 'A visual snapshot of the protagonist’s world before the journey begins.' },
+      { n: '2. Theme Stated', p: 'Page 5', d: 'A subtle line of dialogue hinting at the moral lesson the hero must learn.' },
+      { n: '3. Set-Up', p: 'Pages 1–10', d: 'Introduce the hero’s everyday flaws, allies, and what is missing in life.' },
+      { n: '4. Catalyst', p: 'Page 12', d: 'The inciting incident that shatters the status quo and forces a reaction.' },
+      { n: '5. Debate', p: 'Pages 12–25', d: 'The hero hesitates before committing to the new journey.' },
+      { n: '6. Break into Two', p: 'Page 25', d: 'The hero actively chooses to step into Act II’s upside-down world.' },
+      { n: '7. B Story', p: 'Page 30', d: 'A secondary relationship (mentor or love interest) that carries the theme.' },
+      { n: '8. Fun and Games', p: 'Pages 30–55', d: 'The promise of the premise—where the core genre entertainment happens.' },
+      { n: '9. Midpoint', p: 'Page 55', d: 'A false victory or false defeat that raises the stakes permanently.' },
+      { n: '10. Bad Guys Close In', p: 'Pages 55–75', d: 'External pressure mounts and internal doubts fracture the team.' },
+      { n: '11. All Is Lost', p: 'Page 75', d: 'The lowest point—a whiff of death where hope seems gone.' },
+      { n: '12. Dark Night of the Soul', p: 'Pages 75–85', d: 'Reflection and emotional reckoning before the final breakthrough.' },
+      { n: '13. Break into Three', p: 'Page 85', d: 'A-Story and B-Story collide, giving the hero the solution.' },
+      { n: '14. Finale', p: 'Pages 85–110', d: 'The hero executes the plan, proves they changed, and resolves the conflict.' },
+      { n: '15. Final Image', p: 'Page 110', d: 'The visual mirror opposite of the Opening Image, proving transformation.' }
+    ];
+
+    function initCraftLab() {
+      var grid = document.getElementById('angles-btn-grid');
+      grid.innerHTML = ANGLES.map(function (a, i) {
+        return '<button type="button" onclick="selectAngle(' + i + ', this)" class="angle-btn px-3 py-2 rounded-md text-left font-body text-label-sm cursor-pointer ' + (i === 0 ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container') + '">' + a.name + '</button>';
+      }).join('');
+
+      var pills = document.getElementById('beats-pills');
+      pills.innerHTML = BEATS.map(function (b, i) {
+        return '<button type="button" onclick="selectBeat(' + i + ', this)" class="beat-btn px-3 py-1.5 rounded-full font-body text-label-sm cursor-pointer ' + (i === 0 ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container') + '">' + b.n + '</button>';
+      }).join('');
+    }
+
+    function selectAngle(idx, btn) {
+      var a = ANGLES[idx];
+      document.querySelectorAll('.angle-btn').forEach(function (b) {
+        b.className = b === btn
+          ? 'angle-btn px-3 py-2 rounded-md text-left font-body text-label-sm cursor-pointer bg-light-primary text-light-on-primary'
+          : 'angle-btn px-3 py-2 rounded-md text-left font-body text-label-sm cursor-pointer bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container';
+      });
+      document.getElementById('angle-badge').textContent = a.name;
+      document.getElementById('angle-lens').textContent = a.lens;
+      document.getElementById('angle-frame-title').textContent = a.frame;
+      document.getElementById('angle-use').textContent = 'Use: ' + a.use;
+    }
+
+    function selectBeat(idx, btn) {
+      var b = BEATS[idx];
+      document.querySelectorAll('.beat-btn').forEach(function (x) {
+        x.className = x === btn
+          ? 'beat-btn px-3 py-1.5 rounded-full font-body text-label-sm cursor-pointer bg-light-primary text-light-on-primary'
+          : 'beat-btn px-3 py-1.5 rounded-full font-body text-label-sm cursor-pointer bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container';
+      });
+      document.getElementById('beat-title').textContent = b.n;
+      document.getElementById('beat-pages').textContent = b.p;
+      document.getElementById('beat-desc').textContent = b.d;
+    }
+
+    // =========================================================
+    // 4. IMAGE-FREE SHOT LIST & STORYBOARD EDITOR
+    // =========================================================
+    var SB_STORAGE_KEY = 'into_the_frames_shotlist_v2';
+    var DEFAULT_SB_SHOTS = [
+      { id: 'shot-1', num: '01A', scene: 'Scene 01', angle: 'Wide Shot (WS)', lens: '24mm Anamorphic', movement: 'Static Tripod', duration: 6, action: 'Establish the bustling Chennai roadside tea stall at dawn; hero enters frame left.' },
+      { id: 'shot-2', num: '01B', scene: 'Scene 01', angle: 'Over-the-Shoulder (OTS)', lens: '50mm Prime', movement: 'Slow Push-In', duration: 5, action: 'Hold behind informant’s shoulder as he slides the folded envelope across the table.' },
+      { id: 'shot-3', num: '01C', scene: 'Scene 01', angle: 'Close-Up (CU)', lens: '85mm Prime', movement: 'Locked Focus', duration: 4, action: 'Tight on hero’s eyes as he realizes the ledger is missing.' },
+      { id: 'shot-4', num: '02A', scene: 'Scene 02', angle: 'Low Angle', lens: '28mm Wide', movement: 'Steadicam Lead', duration: 7, action: 'Track backwards ahead of the hero sprinting through the rain-slicked alley.' },
+      { id: 'shot-5', num: '02B', scene: 'Scene 02', angle: 'Dutch Angle', lens: '35mm Prime', movement: 'Handheld Whip', duration: 4, action: 'Pursuer rounds the corner under flickering sodium streetlight.' },
+      { id: 'shot-6', num: '03A', scene: 'Scene 03', angle: 'High Angle', lens: '40mm Anamorphic', movement: 'Crane Up', duration: 6, action: 'Hero reaches the rooftop edge overlooking the waking city skyline.' }
+    ];
+    var sbShots = (function () {
+      try {
+        var raw = localStorage.getItem(SB_STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_SB_SHOTS));
+    })();
+    var sbSelectedId = sbShots[0] ? sbShots[0].id : null;
+
+    function persistSbShots() { try { localStorage.setItem(SB_STORAGE_KEY, JSON.stringify(sbShots)); } catch (e) {} }
+
+    function setSbViewMode(mode) {
+      var grid = document.getElementById('sb-grid');
+      var table = document.getElementById('sb-table-wrap');
+      var btnGrid = document.getElementById('sb-btn-grid');
+      var btnTable = document.getElementById('sb-btn-table');
+      if (mode === 'grid') {
+        grid.hidden = false; table.hidden = true;
+        btnGrid.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface shadow-sm cursor-pointer';
+        btnTable.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface cursor-pointer';
+      } else {
+        grid.hidden = true; table.hidden = false;
+        btnTable.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container-lowest text-light-on-surface shadow-sm cursor-pointer';
+        btnGrid.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface cursor-pointer';
+      }
+    }
+
+    function renderSbShots() {
+      var filter = document.getElementById('sb-scene-filter').value;
+      var visible = filter === 'all' ? sbShots : sbShots.filter(function (s) { return s.scene === filter; });
+      var totalSec = visible.reduce(function (acc, s) { return acc + Number(s.duration || 0); }, 0);
+      document.getElementById('sb-kpi-count').textContent = String(visible.length);
+      document.getElementById('sb-kpi-runtime').textContent = totalSec + 's';
+      document.getElementById('sidebar-shot-count').textContent = String(sbShots.length);
+      document.getElementById('overview-shot-count').textContent = String(sbShots.length);
+
+      document.getElementById('sb-grid').innerHTML = visible.map(function (shot) {
+        var isSel = shot.id === sbSelectedId;
+        var borderCls = isSel ? 'border-light-primary ring-2 ring-light-primary/20' : 'border-light-outline-variant/60 hover:border-light-primary/60';
+        return '<article onclick="selectSbShot(\'' + shot.id + '\')" class="bg-light-surface-container-lowest rounded-lg border ' + borderCls + ' overflow-hidden flex flex-col cursor-pointer transition-colors duration-state-change">' +
+          '<div class="aspect-video bg-light-inverse-surface text-light-inverse-on-surface p-4 flex flex-col justify-between cinema-grid-bg">' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="px-2 py-0.5 rounded bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums">' + escapeHtml(shot.num) + '</span>' +
+              '<span class="font-mono text-mono-sm text-light-inverse-primary tabular-nums">' + shot.duration + 's</span>' +
+            '</div>' +
+            '<div class="my-auto text-center"><span class="font-headline text-title-lg text-light-inverse-on-surface">' + escapeHtml(shot.angle) + '</span></div>' +
+            '<div class="flex items-center justify-between font-mono text-mono-sm text-light-inverse-on-surface/80">' +
+              '<span>' + escapeHtml(shot.lens) + '</span><span>' + escapeHtml(shot.movement) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="p-4 flex flex-col gap-2">' +
+            '<p class="font-body text-body-md text-light-on-surface">' + escapeHtml(shot.action) + '</p>' +
+            '<span class="font-body text-body-sm text-light-on-surface-variant">' + escapeHtml(shot.scene) + '</span>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      document.getElementById('sb-table-body').innerHTML = visible.map(function (shot) {
+        var isSel = shot.id === sbSelectedId;
+        return '<tr onclick="selectSbShot(\'' + shot.id + '\')" class="cursor-pointer ' + (isSel ? 'bg-light-secondary-container/35' : 'hover:bg-light-surface-container-low') + '">' +
+          '<td class="px-4 py-3 font-mono text-mono-sm text-light-primary tabular-nums">' + escapeHtml(shot.num) + '</td>' +
+          '<td class="px-4 py-3 font-body text-body-sm">' + escapeHtml(shot.scene) + '</td>' +
+          '<td class="px-4 py-3 font-body text-body-sm">' + escapeHtml(shot.angle) + ' (' + escapeHtml(shot.lens) + ')</td>' +
+          '<td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">' + escapeHtml(shot.movement) + '</td>' +
+          '<td class="px-4 py-3 font-mono text-mono-sm tabular-nums">' + shot.duration + 's</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function selectSbShot(id) {
+      sbSelectedId = id;
+      var shot = sbShots.find(function (s) { return s.id === id; });
+      if (!shot) return;
+      document.getElementById('sb-editor-heading').textContent = 'Edit Shot ' + shot.num;
+      document.getElementById('sb-edit-num').value = shot.num;
+      document.getElementById('sb-edit-dur').value = shot.duration;
+      document.getElementById('sb-edit-scene').value = shot.scene;
+      document.getElementById('sb-edit-angle').value = shot.angle;
+      document.getElementById('sb-edit-lens').value = shot.lens;
+      document.getElementById('sb-edit-move').value = shot.movement;
+      document.getElementById('sb-edit-action').value = shot.action;
+      document.getElementById('sb-save-toast').hidden = true;
+      renderSbShots();
+    }
+
+    function saveSbShotForm(e) {
+      e.preventDefault();
+      var idx = sbShots.findIndex(function (s) { return s.id === sbSelectedId; });
+      if (idx === -1) return;
+      sbShots[idx] = Object.assign({}, sbShots[idx], {
+        num: document.getElementById('sb-edit-num').value.trim(),
+        duration: Number(document.getElementById('sb-edit-dur').value) || 4,
+        scene: document.getElementById('sb-edit-scene').value,
+        angle: document.getElementById('sb-edit-angle').value,
+        lens: document.getElementById('sb-edit-lens').value.trim(),
+        movement: document.getElementById('sb-edit-move').value.trim(),
+        action: document.getElementById('sb-edit-action').value.trim()
+      });
+      persistSbShots();
+      document.getElementById('sb-editor-heading').textContent = 'Edit Shot ' + sbShots[idx].num;
+      document.getElementById('sb-save-toast').hidden = false;
+      renderSbShots();
+    }
+
+    function createNewSbShot() {
+      var nextNum = String(sbShots.length + 1).padStart(2, '0') + 'A';
+      var newShot = { id: 'shot-' + Date.now(), num: nextNum, scene: 'Scene 01', angle: 'Medium Shot (MS)', lens: '50mm Prime', movement: 'Static Tripod', duration: 5, action: 'New cinema frame — describe blocking and framing.' };
+      sbShots.push(newShot);
+      persistSbShots();
+      selectSbShot(newShot.id);
+    }
+
+    function deleteSelectedSbShot() {
+      if (sbShots.length <= 1) return;
+      sbShots = sbShots.filter(function (s) { return s.id !== sbSelectedId; });
+      persistSbShots();
+      selectSbShot(sbShots[0].id);
+    }
+
+    // =========================================================
+    // 5. LEADS CAPTURE & PRIVATE ADMIN SHEET
+    // =========================================================
+    var defaultLeads = [];
+
+    function loadLeads() {
+      var stored = [];
+      try { stored = JSON.parse(localStorage.getItem('into_the_frames_leads') || '[]'); } catch (e) {}
+      return stored.concat(defaultLeads);
+    }
+    var allLeads = loadLeads();
+
+    function renderLeadsTable() {
+      var q = (document.getElementById('lead-search').value || '').trim().toLowerCase();
+      var needF = document.getElementById('filter-need').value;
+      var statusF = document.getElementById('filter-status').value;
+      var filtered = allLeads.filter(function (l) {
+        return (!q || (l.name + ' ' + l.phone + ' ' + l.email).toLowerCase().indexOf(q) !== -1) &&
+               (needF === 'all' || l.need === needF) &&
+               (statusF === 'all' || l.status === statusF);
+      });
+      document.getElementById('kpi-leads-count').textContent = String(allLeads.length);
+      var tbody = document.getElementById('leads-tbody');
+      var emptyMsg = document.getElementById('empty-leads');
+      if (filtered.length === 0) { tbody.innerHTML = ''; emptyMsg.hidden = false; return; }
+      emptyMsg.hidden = true;
+      tbody.innerHTML = filtered.map(function (l) {
+        var badge = l.status === 'New' ? 'bg-accent-container text-on-accent-container' : (l.status === 'Enrolled' ? 'bg-success-container text-on-success-container' : 'bg-light-secondary-container text-light-on-secondary-container');
+        return '<tr class="hover:bg-light-surface-container-low/50">' +
+          '<td class="px-4 py-3.5"><div class="flex flex-col"><span class="font-body text-title-md">' + escapeHtml(l.name) + '</span><span class="font-body text-body-sm text-light-on-surface-variant">' + escapeHtml(l.note) + '</span></div></td>' +
+          '<td class="px-4 py-3.5 font-mono text-mono-md text-light-primary tabular-nums">' + escapeHtml(l.phone) + '</td>' +
+          '<td class="px-4 py-3.5 font-body text-body-md">' + escapeHtml(l.email) + '</td>' +
+          '<td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full bg-light-surface-container font-body text-label-sm">' + escapeHtml(l.need) + '</span></td>' +
+          '<td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full font-body text-label-sm ' + badge + '">' + escapeHtml(l.status) + '</span></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    document.getElementById('filmmaker-lead-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lead = {
+        id: 'ITF-' + Math.floor(1000 + Math.random() * 9000),
+        name: document.getElementById('lead-name').value.trim(),
+        phone: document.getElementById('lead-phone').value.trim(),
+        email: document.getElementById('lead-email').value.trim(),
+        need: document.getElementById('lead-need').value,
+        note: document.getElementById('lead-note').value.trim(),
+        date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+        status: 'New'
+      };
+      try {
+        var existing = JSON.parse(localStorage.getItem('into_the_frames_leads') || '[]');
+        existing.unshift(lead);
+        localStorage.setItem('into_the_frames_leads', JSON.stringify(existing));
+      } catch (err) {}
+      allLeads = loadLeads();
+      renderLeadsTable();
+      this.reset();
+      document.getElementById('lead-success').hidden = false;
+    });
+
+    document.getElementById('lead-search').addEventListener('input', renderLeadsTable);
+    document.getElementById('filter-need').addEventListener('change', renderLeadsTable);
+    document.getElementById('filter-status').addEventListener('change', renderLeadsTable);
+
+    function toggleAdminLock() {
+      var ws = document.getElementById('admin-workspace');
+      var lock = document.getElementById('admin-lock-screen');
+      var isLocked = !lock.hidden;
+      lock.hidden = isLocked;
+      ws.hidden = !isLocked;
+      document.getElementById('lock-btn-label').textContent = isLocked ? 'Lock Admin View' : 'Unlock View';
+      document.getElementById('pin-error').hidden = true;
+    }
+
+    function unlockAdmin(e) {
+      e.preventDefault();
+      if (document.getElementById('admin-pin-input').value.trim() === '1011') {
+        document.getElementById('admin-lock-screen').hidden = true;
+        document.getElementById('admin-workspace').hidden = false;
+        document.getElementById('lock-btn-label').textContent = 'Lock Admin View';
+        document.getElementById('admin-pin-input').value = '';
+      } else {
+        document.getElementById('pin-error').hidden = false;
+      }
+    }
+
+    function openCsvModal() {
+      var rows = [['ID', 'Name', 'Phone', 'Email', 'Filmmaking Need', 'Date', 'Status']];
+      allLeads.forEach(function (l) { rows.push([l.id, l.name, l.phone, l.email, l.need, l.date, l.status]); });
+      document.getElementById('csv-output').value = rows.map(function (r) {
+        return r.map(function (c) { return '"' + String(c || '').replace(/"/g, '""') + '"'; }).join(',');
+      }).join('\n');
+      document.getElementById('csv-modal').hidden = false;
+    }
+    function closeCsvModal() { document.getElementById('csv-modal').hidden = true; }
+    function copyCsv() {
+      var ta = document.getElementById('csv-output');
+      ta.select();
+      try { navigator.clipboard.writeText(ta.value); } catch (e) {}
+      document.getElementById('copy-csv-label').textContent = 'Copied!';
+      setTimeout(function () { document.getElementById('copy-csv-label').textContent = 'Copy CSV'; }, 1500);
+    }
+
+    // =========================================================
+    // 7. FILMMAKING GUIDES & PRE-SHOOT CHECKLIST
+    // =========================================================
+    var GUIDES_DATA = [
+      { stage: 'Pre-Production', craft: 'Screenwriting', title: 'Screenplay Formatting & 15-Beat Structure Manual', desc: 'Scene headings, action-line pacing, and Save the Cat turning points for shorts and features.', points: ['1 page = 1 minute rule', 'Active present-tense verbs', 'Midpoint & All Is Lost targets'], url: '../../uploads/save-the-cat-screenplay-957200.pdf' },
+      { stage: 'Pre-Production', craft: 'Cinematography', title: '16 Camera Angles & Shot List Field Guide', desc: 'Choose focal lengths, framing sizes, and camera height based on emotional subtext.', points: ['Establish geography before coverage', 'Match lens choice to character isolation', 'Export directly to Shot List Editor'], url: '../../uploads/boords-camera-angles-7d9cbf.pdf' },
+      { stage: 'Pre-Production', craft: 'Producing', title: 'Indie Call Sheet, Schedule & Micro-Budget Template', desc: 'How to strip a script into day/night scenes, group locations, and run an on-time indie set.', points: ['Group scenes by location, not script order', 'Build 30-min company move buffers', 'Include emergency hospital & hotline'], url: 'https://www.studiobinder.com/blog/what-is-a-call-sheet/' },
+      { stage: 'Production', craft: 'Lighting', title: 'Low-Budget Practical & Negative Fill Lighting', desc: 'Shape window light, bounce cards, and sodium-vapor night practicals without expensive rigs.', points: ['Motivate every light from a practical source', 'Use black Duvetyne for negative fill', 'Expose for skin tones first'], url: 'https://nofilmschool.com/' },
+      { stage: 'Production', craft: 'Sound', title: 'Location Sync Sound & Room Tone Protocol', desc: 'Capture clean dialogue on noisy streets in Chennai or Kochi with boom placement and room tone.', points: ['Boom 12–18 inches above frame line', 'Record 60s room tone per location', 'Log wild lines before wrapping scene'], url: 'https://www.youtube.com/watch?v=ZbUTyMC8_X8' },
+      { stage: 'Post-Production', craft: 'Editing', title: 'Walter Murch Rule of Six & Assembly Workflow', desc: 'Prioritize emotion (51%) and story (23%) over continuity when cutting dialogue and action.', points: ['Cut on character eye-trace & blink', 'Build selects reel before assembly', 'Test scene rhythm with audio off'], url: 'https://www.studiobinder.com/blog/walter-murch-rule-of-six/' },
+      { stage: 'Post-Production', craft: 'Color', title: 'DaVinci Resolve Node-Based Color Grading Guide', desc: 'Balance exposure, match camera angles, and apply subtle film-print LUTs without crushing blacks.', points: ['Balance exposure & white balance first', 'Use serial nodes for skin-tone isolation', 'Check scopes on calibrated Rec.709'], url: 'https://www.blackmagicdesign.com/products/davinciresolve/training' },
+      { stage: 'Distribution', craft: 'Festivals', title: 'Complete Film Production & Festival Handbook (PDF)', desc: 'Prepare clean English/Tamil SRT subtitles, press kits, and festival screeners with zero paywalls.', points: ['Export 48kHz 24-bit stereo & 5.1 stems', 'Proofread timed SRT subtitles', 'Target regional & international premieres'], url: 'https://filmvasternorrland.se/media/sowf2cwn/170x240_filmhandbok_eng_webb.pdf' }
+    ];
+    var activeGuideStage = 'all';
+
+    function setGuideStage(stage, btn) {
+      activeGuideStage = stage;
+      document.querySelectorAll('.guide-stage-chip').forEach(function (b) {
+        b.className = b === btn
+          ? 'guide-stage-chip px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md cursor-pointer'
+          : 'guide-stage-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer';
+      });
+      renderGuides();
+    }
+
+    function renderGuides() {
+      var items = activeGuideStage === 'all' ? GUIDES_DATA : GUIDES_DATA.filter(function (g) { return g.stage === activeGuideStage; });
+      document.getElementById('guides-count').textContent = items.length + ' guides';
+      document.getElementById('guides-grid').innerHTML = items.map(function (g) {
+        return '<article class="bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 flex flex-col justify-between gap-4">' +
+          '<div class="flex flex-col gap-3">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">' + g.stage + '</span>' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant">' + g.craft + '</span>' +
+            '</div>' +
+            '<h3 class="font-body text-title-lg text-light-on-surface">' + escapeHtml(g.title) + '</h3>' +
+            '<p class="font-body text-body-sm text-light-on-surface-variant">' + escapeHtml(g.desc) + '</p>' +
+            '<ul class="flex flex-col gap-1 font-body text-body-sm text-light-on-surface">' +
+              g.points.map(function (pt) { return '<li class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px] text-light-primary" aria-hidden="true">check_small</span><span>' + escapeHtml(pt) + '</span></li>'; }).join('') +
+            '</ul>' +
+          '</div>' +
+          '<div class="flex items-center justify-end pt-3 border-t border-light-outline-variant/40">' +
+            '<a href="' + g.url + '" target="_blank" rel="noopener" class="font-body text-label-md text-light-primary hover:underline">Open Guide →</a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    var SHOOT_CHECKLIST = [
+      { id: 'chk-1', label: 'Locked shooting script & 15-beat arc verified' },
+      { id: 'chk-2', label: 'Shot list & 16-angle framing notes exported' },
+      { id: 'chk-3', label: 'Location permissions & quiet-hour sound check' },
+      { id: 'chk-4', label: 'Call sheet sent with crew & cast contact numbers' },
+      { id: 'chk-5', label: 'Dual-card camera backup & 60s room tone plan' }
+    ];
+    var checkedShootIds = (function () {
+      try { return JSON.parse(localStorage.getItem('itf_shoot_checklist') || '[]'); } catch (e) { return []; }
+    })();
+
+    function toggleShootCheck(id) {
+      var idx = checkedShootIds.indexOf(id);
+      if (idx === -1) checkedShootIds.push(id); else checkedShootIds.splice(idx, 1);
+      try { localStorage.setItem('itf_shoot_checklist', JSON.stringify(checkedShootIds)); } catch (e) {}
+      renderShootChecklist();
+    }
+
+    function renderShootChecklist() {
+      var pct = Math.round((checkedShootIds.length / SHOOT_CHECKLIST.length) * 100);
+      document.getElementById('shoot-ready-pct').textContent = pct + '% Ready';
+      document.getElementById('shoot-checklist').innerHTML = SHOOT_CHECKLIST.map(function (item) {
+        var on = checkedShootIds.indexOf(item.id) !== -1;
+        return '<button type="button" onclick="toggleShootCheck(\'' + item.id + '\')" class="w-full p-3 rounded-lg border ' + (on ? 'bg-success-container/40 border-success/50 text-light-on-surface' : 'bg-light-surface-container-low border-light-outline-variant/50 text-light-on-surface-variant') + ' flex items-center gap-3 text-left cursor-pointer transition-colors duration-state-change">' +
+          '<span class="material-symbols-outlined text-[18px] ' + (on ? 'text-success' : 'text-light-outline') + '" aria-hidden="true">' + (on ? 'check_box' : 'check_box_outline_blank') + '</span>' +
+          '<span class="font-body text-body-md ' + (on ? 'line-through opacity-80' : '') + '">' + escapeHtml(item.label) + '</span>' +
+        '</button>';
+      }).join('');
+    }
+
+    // =========================================================
+    // 8. YOUTUBE INTERVIEW PLAYER & VIDEO SOURCES
+    // =========================================================
+    var VIDEOS_DATA = [
+      { id: 'vid-1', videoId: 'pMqimrkzpKg', type: 'interview', lang: 'Tamil', duration: '42:15', channel: 'THR Talks', title: 'Vetrimaaran on Location Realism & Non-Linear Editing', notes: 'Deep dive into shooting on real Chennai streets, building ensemble tension, and discovering structure in the edit room.', chapters: ['00:00 Street Blocking', '12:40 Improvised Dialogue', '26:15 Non-Linear Edit'], url: 'https://www.youtube.com/watch?v=pMqimrkzpKg' },
+      { id: 'vid-2', videoId: '7OX6rA1Q_WE', type: 'interview', lang: 'Tamil', duration: '35:50', channel: 'Cinematography India', title: 'P.C. Sreeram: Night Lighting & Kuruthipunal Craft', notes: 'How to shape sodium-vapor street lamps, shadow contrast, and natural skin tones on a modest indie budget.', chapters: ['00:00 Practical Lamps', '14:20 Skin Tone Exposure', '27:05 Night Exteriors'], url: 'https://www.youtube.com/watch?v=7OX6rA1Q_WE' },
+      { id: 'vid-3', videoId: 'aI72QLEzY9A', type: 'interview', lang: 'Malayalam', duration: '38:10', channel: 'Candid Talks', title: 'Dileesh Pothan: Ensemble Blocking & Making of Joji', notes: 'Long-take choreography, overlapping natural dialogue, and invisible handheld camera movement.', chapters: ['00:00 Ensemble Rehearsal', '11:30 Sync Sound', '24:45 Handheld Intimacy'], url: 'https://www.youtube.com/watch?v=aI72QLEzY9A' },
+      { id: 'vid-4', videoId: 'CZ76u0WHXXI', type: 'interview', lang: 'English', duration: '51:20', channel: 'GQ / Team Deakins', title: 'Roger Deakins: Motivated Lighting & Iconic Films', notes: 'Why every lamp and camera move must serve story subtext rather than decorative style.', chapters: ['00:00 Single-Source Key', '18:05 Lens Selection', '34:50 Story Motivation'], url: 'https://www.youtube.com/watch?v=CZ76u0WHXXI' },
+      { id: 'vid-5', videoId: '4ZBE-BbD7T8', type: 'interview', lang: 'Subtitled', duration: '29:40', channel: 'Vanity Fair / Criterion', title: 'Bong Joon-ho: Parasite Storyboards & Tone Shifts', notes: 'Drawing every frame in pre-production to edit in-camera and balance genre shifts seamlessly.', chapters: ['00:00 Drawing Every Cut', '10:15 Tone Transitions', '21:30 In-Camera Edit'], url: 'https://www.youtube.com/watch?v=4ZBE-BbD7T8' },
+      { id: 'vid-6', videoId: 's49Al2CMfTI', type: 'interview', lang: 'English', duration: '44:05', channel: 'Film Editing Masterclass', title: 'Walter Murch on the Rule of Six & Emotional Cuts', notes: 'Why Emotion (51%) and Story (23%) outrank 3D continuity when deciding the exact frame to cut.', chapters: ['00:00 Emotion 51%', '15:30 Eye-Trace', '31:10 Blinking & Rhythm'], url: 'https://www.youtube.com/watch?v=s49Al2CMfTI' },
+      { id: 'vid-7', videoId: 'wLfZL9PZI9k', type: 'channel', lang: 'English', duration: '18:30', channel: 'StudioBinder', title: 'StudioBinder: Ultimate Guide to Camera Angles', notes: 'Structured visual breakdowns of lens psychology, lighting ratios, and directing fundamentals.', chapters: ['00:00 16 Camera Angles', '07:20 Blocking Triangles', '13:40 Shot List Prep'], url: 'https://www.youtube.com/watch?v=wLfZL9PZI9k' },
+      { id: 'vid-8', videoId: 'jGc-K7giqKM', type: 'channel', lang: 'Subtitled', duration: '12:45', channel: 'Every Frame a Painting', title: 'Every Frame a Painting: Kurosawa Geometry of a Scene', notes: 'Iconic video essay analyzing movement, weather, and frame-by-frame blocking in cinema.', chapters: ['00:00 Motion in Frame', '04:50 Visual Geometry', '09:15 Invisible Cuts'], url: 'https://www.youtube.com/watch?v=jGc-K7giqKM' },
+      { id: 'vid-9', videoId: 'CGGUXAMliqM', type: 'channel', lang: 'English', duration: '22:15', channel: 'Filmmaker IQ', title: 'Filmmaker IQ: Properties of Camera Lenses', notes: 'Deep technical lectures on anamorphic optics, focal length compression, and exposure latitude.', chapters: ['00:00 Focal Length', '08:40 Aperture & Depth', '16:20 Lens Distortion'], url: 'https://www.youtube.com/watch?v=CGGUXAMliqM' },
+      { id: 'vid-10', videoId: 'jCtM2LDThzQ', type: 'breakdown', lang: 'Tamil', duration: '19:55', channel: 'Regional Cinema Study', title: 'Kumbalangi Nights & Mollywood New Wave Breakdown', notes: 'Frame-by-frame staging, sound layering, and screenplay beat analysis of regional classics.', chapters: ['00:00 Scene Geography', '06:45 Sound Layering', '14:10 Climax Beat'], url: 'https://www.youtube.com/watch?v=jCtM2LDThzQ' }
+    ];
+    var activeVideoType = 'all';
+    var selectedVideoId = 'vid-1';
+    var videoNotesMap = (function () {
+      try { return JSON.parse(localStorage.getItem('itf_interview_notes') || '{}'); } catch (e) { return {}; }
+    })();
+
+    function setVideoType(type, btn) {
+      activeVideoType = type;
+      document.querySelectorAll('.vid-type-chip').forEach(function (b) {
+        b.className = b === btn
+          ? 'vid-type-chip px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md cursor-pointer'
+          : 'vid-type-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer';
+      });
+      renderVideos();
+    }
+
+    function selectChapter(idx, label) {
+      document.getElementById('spot-active-chapter').textContent = 'Chapter 0' + (idx + 1) + ' · ' + label;
+      document.querySelectorAll('.vid-chapter-btn').forEach(function (b, i) {
+        b.className = i === idx
+          ? 'vid-chapter-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm cursor-pointer'
+          : 'vid-chapter-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-mono text-mono-sm cursor-pointer';
+      });
+    }
+
+    function launchEmbedPlayer() {
+      var v = VIDEOS_DATA.find(function (x) { return x.id === selectedVideoId; });
+      if (!v || !v.videoId) return;
+      var iframe = document.getElementById('yt-player-iframe');
+      iframe.src = 'https://www.youtube.com/embed/' + v.videoId + '?autoplay=1';
+      iframe.hidden = false;
+    }
+
+    function saveInterviewNote() {
+      videoNotesMap[selectedVideoId] = document.getElementById('interview-notes-pad').value;
+      try { localStorage.setItem('itf_interview_notes', JSON.stringify(videoNotesMap)); } catch (e) {}
+      var badge = document.getElementById('notes-saved-badge');
+      badge.textContent = 'Saved';
+      setTimeout(function () { badge.textContent = 'Synced locally'; }, 1200);
+    }
+
+    function selectVideoSpotlight(id) {
+      var v = VIDEOS_DATA.find(function (x) { return x.id === id; });
+      if (!v) return;
+      selectedVideoId = id;
+      var typeLabels = { interview: 'YouTube Interview', channel: 'Video Essay Channel', breakdown: 'Scene Breakdown' };
+      var iframe = document.getElementById('yt-player-iframe');
+      iframe.hidden = true;
+      iframe.src = '';
+      document.getElementById('spot-badge').textContent = (typeLabels[v.type] || 'Video') + ' · ' + v.lang;
+      document.getElementById('spot-duration').textContent = v.duration + ' · HD';
+      document.getElementById('spot-channel').textContent = v.channel;
+      document.getElementById('spot-title').textContent = v.title;
+      document.getElementById('spot-notes').textContent = v.notes;
+      document.getElementById('spot-link').href = v.url;
+      document.getElementById('interview-notes-pad').value = videoNotesMap[id] || '';
+      var chWrap = document.getElementById('spot-chapters');
+      chWrap.innerHTML = (v.chapters || []).map(function (ch, idx) {
+        return '<button type="button" onclick="selectChapter(' + idx + ', \'' + escapeHtml(ch) + '\')" class="vid-chapter-btn px-3 py-1 rounded-full ' + (idx === 0 ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container') + ' font-mono text-mono-sm cursor-pointer">' + escapeHtml(ch) + '</button>';
+      }).join('');
+      if (v.chapters && v.chapters[0]) {
+        document.getElementById('spot-active-chapter').textContent = 'Chapter 01 · ' + v.chapters[0];
+      }
+      renderVideos();
+    }
+
+    function renderVideoQueue() {
+      var qEl = document.getElementById('video-queue');
+      if (!qEl) return;
+      qEl.innerHTML = VIDEOS_DATA.map(function (v, idx) {
+        var active = v.id === selectedVideoId;
+        return '<button type="button" onclick="selectVideoSpotlight(\'' + v.id + '\')" class="w-full p-3 rounded-lg border text-left transition-colors duration-state-change cursor-pointer flex items-start gap-3 ' + (active ? 'bg-light-secondary-container/60 border-light-primary' : 'bg-light-surface-container-low border-light-outline-variant/40 hover:border-light-primary/60') + '">' +
+          '<span class="font-mono text-mono-sm ' + (active ? 'text-light-primary font-semibold' : 'text-light-on-surface-variant') + ' pt-0.5">' + (idx + 1 < 10 ? '0' + (idx + 1) : idx + 1) + '</span>' +
+          '<div class="min-w-0 flex-1">' +
+            '<div class="font-body text-label-md text-light-on-surface truncate">' + escapeHtml(v.title) + '</div>' +
+            '<div class="font-mono text-mono-sm text-light-on-surface-variant mt-0.5">' + escapeHtml(v.lang) + ' · ' + v.duration + '</div>' +
+          '</div>' +
+        '</button>';
+      }).join('');
+    }
+
+    function renderVideos() {
+      renderVideoQueue();
+      var lang = document.getElementById('vid-lang-filter').value;
+      var items = VIDEOS_DATA.filter(function (v) {
+        return (activeVideoType === 'all' || v.type === activeVideoType) && (lang === 'all' || v.lang === lang);
+      });
+      var typeLabels = { interview: 'YouTube Interview', channel: 'Video Essay Channel', breakdown: 'Scene Breakdown' };
+      document.getElementById('videos-count').textContent = items.length + ' sources';
+      document.getElementById('videos-grid').innerHTML = items.map(function (v) {
+        var isSpot = v.id === selectedVideoId;
+        return '<article class="bg-light-surface-container-lowest rounded-lg p-5 border ' + (isSpot ? 'border-light-primary' : 'border-light-outline-variant/60') + ' flex flex-col justify-between gap-4">' +
+          '<div class="flex flex-col gap-2.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">' + (typeLabels[v.type] || 'Video') + ' · ' + v.lang + '</span>' +
+              '<span class="font-mono text-mono-sm text-light-primary">' + escapeHtml(v.channel) + ' · ' + v.duration + '</span>' +
+            '</div>' +
+            '<h3 class="font-body text-title-lg text-light-on-surface"><a href="' + v.url + '" target="_blank" rel="noopener" class="hover:text-light-primary hover:underline">' + escapeHtml(v.title) + '</a></h3>' +
+            '<p class="font-body text-body-sm text-light-on-surface-variant">' + escapeHtml(v.notes) + '</p>' +
+          '</div>' +
+          '<div class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant/40">' +
+            '<button type="button" onclick="selectVideoSpotlight(\'' + v.id + '\')" class="px-3 py-1.5 rounded-md ' + (isSpot ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high') + ' font-body text-label-sm cursor-pointer">' + (isSpot ? 'Now Playing' : 'Play in Theater') + '</button>' +
+            '<a href="' + v.url + '" target="_blank" rel="noopener" class="font-body text-label-md text-light-primary hover:underline">YouTube ↗</a>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    var dashVideoId = 'vid-1';
+    function playDashVideo(id) {
+      var v = VIDEOS_DATA.find(function (x) { return x.id === id; });
+      if (!v) return;
+      dashVideoId = id;
+      var iframe = document.getElementById('dash-yt-iframe');
+      if (iframe) { iframe.hidden = true; iframe.src = ''; }
+      var tl = document.getElementById('dash-vid-title-link');
+      if (tl) { tl.textContent = v.title; tl.href = v.url; }
+      document.getElementById('dash-vid-link').href = v.url;
+      var pl = document.getElementById('dash-vid-play-link');
+      if (pl) pl.href = v.url;
+      var bg = document.getElementById('dash-vid-badge');
+      if (bg) bg.textContent = (v.type === 'channel' ? 'Video Essay' : 'YouTube Interview') + ' · ' + v.lang;
+      var du = document.getElementById('dash-vid-duration');
+      if (du) du.textContent = v.duration + ' · HD';
+      var ch = document.getElementById('dash-vid-channel');
+      if (ch) ch.textContent = v.channel;
+      renderDashboardVideos();
+    }
+
+    function launchDashEmbed() {
+      var v = VIDEOS_DATA.find(function (x) { return x.id === dashVideoId; });
+      if (!v || !v.videoId) return;
+      var iframe = document.getElementById('dash-yt-iframe');
+      iframe.src = 'https://www.youtube.com/embed/' + v.videoId + '?autoplay=1';
+      iframe.hidden = false;
+    }
+
+    function renderDashboardVideos() {
+      var featuredIds = ['vid-1', 'vid-4', 'vid-5', 'vid-7', 'vid-8'];
+      var pillsEl = document.getElementById('dash-vid-pills');
+      if (pillsEl) {
+        pillsEl.innerHTML = featuredIds.map(function (fid) {
+          var v = VIDEOS_DATA.find(function (x) { return x.id === fid; });
+          if (!v) return '';
+          var active = v.id === dashVideoId;
+          return '<button type="button" onclick="playDashVideo(\'' + v.id + '\')" class="px-3 py-1 rounded-full ' + (active ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container') + ' font-body text-label-sm cursor-pointer">' + escapeHtml(v.channel) + '</button>';
+        }).join('');
+      }
+      var listEl = document.getElementById('dash-video-links-list');
+      if (listEl) {
+        listEl.innerHTML = VIDEOS_DATA.slice(0, 7).map(function (v) {
+          return '<li class="flex items-center justify-between gap-2 p-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant/40 hover:border-light-primary transition-colors duration-state-change">' +
+            '<a href="' + v.url + '" target="_blank" rel="noopener" class="min-w-0 flex-1 flex items-center gap-2 text-light-on-surface hover:text-light-primary">' +
+              '<span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">smart_display</span>' +
+              '<span class="font-body text-label-md truncate underline-offset-2 hover:underline">' + escapeHtml(v.title) + '</span>' +
+            '</a>' +
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">' + v.lang + ' · ' + v.duration + '</span>' +
+          '</li>';
+        }).join('');
+      }
+    }
+
+    // Day & Dark Theme Persistence
+    var currentTheme = 'light';
+    try {
+      var savedTheme = localStorage.getItem('itf_theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') currentTheme = savedTheme;
+    } catch (e) {}
+
+    function applyTheme(mode) {
+      currentTheme = mode === 'dark' ? 'dark' : 'light';
+      if (currentTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+      try { localStorage.setItem('itf_theme', currentTheme); } catch (e) {}
+      var icon = document.getElementById('desktop-theme-icon');
+      var label = document.getElementById('desktop-theme-label');
+      if (icon) icon.textContent = currentTheme === 'dark' ? 'light_mode' : 'dark_mode';
+      if (label) label.textContent = currentTheme === 'dark' ? 'Dark Theme' : 'Day Theme';
+      var cLight = document.getElementById('desk-card-light');
+      var cDark = document.getElementById('desk-card-dark');
+      if (cLight && cDark) {
+        if (currentTheme === 'dark') {
+          cDark.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-lg border-2 border-dark-primary bg-dark-surface text-dark-on-surface font-body text-label-md cursor-pointer transition-all';
+          cLight.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-label-md cursor-pointer transition-all';
+        } else {
+          cLight.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-lg border-2 border-light-primary bg-light-surface text-light-on-surface font-body text-label-md cursor-pointer transition-all';
+          cDark.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-light-outline-variant bg-dark-surface text-dark-on-surface font-body text-label-md cursor-pointer transition-all';
+        }
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    }
+
+    // =========================================================
+    // 10. TIPS & QUICK RESOURCES HUB
+    // =========================================================
+    var TIPS_HUB = [
+      { stage: 'onset', tag: 'Kollywood · On-Set', title: 'Rehearse Before Locking Marks', creator: 'Vetrimaaran', tip: 'Let actors walk the real location naturally first, then place camera tracks around their truth.', url: 'https://www.youtube.com/watch?v=pMqimrkzpKg' },
+      { stage: 'onset', tag: 'Hollywood · Lighting', title: 'One Soft Source Over Five Lights', creator: 'Roger Deakins', tip: 'Shape a single diffused key source with negative fill instead of cluttering the set.', url: 'https://www.youtube.com/watch?v=CZ76u0WHXXI' },
+      { stage: 'post', tag: 'Editing · Rule of Six', title: 'Cut for Emotion, Not Continuity', creator: 'Walter Murch', tip: 'Emotion carries 51% of every cut; audiences forgive a 4% spatial mismatch if the feeling lands.', url: 'https://www.studiobinder.com/blog/walter-murch-rule-of-six/' },
+      { stage: 'pre', tag: 'Mollywood · Blocking', title: 'Ensemble Staging in Tight Rooms', creator: 'Dileesh Pothan', tip: 'Block overlapping action and natural dialogue rhythm before deciding where the lens sits.', url: 'https://www.youtube.com/watch?v=aI72QLEzY9A' },
+      { stage: 'pre', tag: 'World · Storyboard', title: 'Draw Only What You Will Cut', creator: 'Bong Joon-ho', tip: 'Edit in-camera by storyboarding exact transitions so zero shoot hours are wasted.', url: 'https://www.youtube.com/watch?v=4ZBE-BbD7T8' },
+      { stage: 'pre', tag: 'Screenplay · Free PDFs', title: 'Read 3 Scripts Before Writing 1', creator: 'IMSDb Open Archive', tip: 'Study scene pacing and white-space formatting directly from produced screenplays.', url: 'https://imsdb.com/all-scripts.html' },
+      { stage: 'post', tag: 'Audio · Free Software', title: 'Clean Location Dialogue First', creator: 'Audacity Open Studio', tip: 'Record 30 seconds of room tone at every location and clean dialogue before scoring.', url: 'https://www.audacityteam.org/' },
+      { stage: 'pre', tag: 'Festival · Handbook', title: 'Lock Festival Deliverables Early', creator: 'Film Production Handbook', tip: 'Export clean subtitle SRTs, M&E stems, and press stills alongside your master cut.', url: 'https://filmvasternorrland.se/media/sowf2cwn/170x240_filmhandbok_eng_webb.pdf' }
+    ];
+    var activeTipsStage = 'all';
+
+    function setTipsStage(stage, btn) {
+      activeTipsStage = stage;
+      document.querySelectorAll('.tips-stage-chip').forEach(function (b) {
+        b.className = b === btn
+          ? 'tips-stage-chip px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md cursor-pointer'
+          : 'tips-stage-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container font-body text-label-md cursor-pointer';
+      });
+      renderTipsHub();
+    }
+
+    function renderTipsHub() {
+      var list = activeTipsStage === 'all' ? TIPS_HUB : TIPS_HUB.filter(function (t) { return t.stage === activeTipsStage; });
+      var cnt = document.getElementById('tips-hub-count');
+      if (cnt) cnt.textContent = list.length + ' quick tips · 6 free tools';
+      var grid = document.getElementById('tips-hub-grid');
+      if (!grid) return;
+      grid.innerHTML = list.map(function (t) {
+        return '<article class="bg-light-surface-container-lowest rounded-lg p-5 border border-light-outline-variant/60 flex flex-col justify-between gap-4">' +
+          '<div class="flex flex-col gap-2">' +
+            '<span class="self-start px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm">' + escapeHtml(t.tag) + '</span>' +
+            '<h3 class="font-body text-title-md text-light-on-surface">' + escapeHtml(t.title) + '</h3>' +
+            '<p class="font-mono text-mono-sm text-light-primary">' + escapeHtml(t.creator) + '</p>' +
+            '<p class="font-body text-body-sm text-light-on-surface-variant">' + escapeHtml(t.tip) + '</p>' +
+          '</div>' +
+          '<a href="' + t.url + '" target="_blank" rel="noopener" class="inline-flex items-center gap-1 font-body text-label-md text-light-primary hover:underline pt-2 border-t border-light-outline-variant/40">Open Resource →</a>' +
+        '</article>';
+      }).join('');
+    }
+
+    // Initialize all dynamic modules
+    applyTheme(currentTheme);
+    updateProgressUI();
+    renderLibrary();
+    renderGuides();
+    renderShootChecklist();
+    selectVideoSpotlight('vid-1');
+    renderDashboardVideos();
+    renderTipsHub();
+    renderRegional();
+    initCraftLab();
+    if (sbSelectedId) { selectSbShot(sbSelectedId); } else { renderSbShots(); }
+    renderLeadsTable();
+  </script>
+
+
+</body></html>
